@@ -139,6 +139,37 @@ try {
     await sleep(200);
 
     if (!smoke) {
+      // j. v6.0.3 wording: top of the page, survivor link to the first calls, nothing extra in print
+      const top = {
+        "old headline gone": ["What income could your family count on after your veteran dies?", 0],
+        "new headline": ["If something happens, what income could your family count on each month?", 1],
+        "new intro paragraph": ["For military retiree families. Estimated monthly income from the Survivor Benefit Plan (SBP), VA survivor benefits (DIC) and Social Security after the retiree's death, as the children grow up. General information only.", 1],
+        "tagline": ["Know the numbers now, so your family isn't guessing later.", 1],
+        "survivor link": ["Has your spouse already died? Start with the first calls and the first 30 days.", 1]
+      };
+      const flat = views.calc.replace(/\s+/g, " ");
+      for (const [name, [want, n]] of Object.entries(top)) {
+        const count = typeof want === "string" ? flat.split(want).length - 1 : (flat.match(new RegExp(want, "g")) || []).length;
+        check("j", `${name} appears ${n === 1 ? "once" : "nowhere"} on screen`, count === n, String(count));
+      }
+      check("j", "headline is the page's first h1", (await ev("document.querySelector('h1').textContent")) === top["new headline"][0]);
+      check("j", "tab title", (await ev("document.title")) === "Survivor Readiness: what income could your family count on?", await ev("document.title"));
+      check("j", "survivor link is a plain link to #firstCalls placed right above the h1", await ev(`(()=>{const a=document.getElementById('survivorLink');const h=document.querySelector('h1');return !!a&&a.tagName==='A'&&a.getAttribute('href')==='#firstCalls'&&a.closest('p').nextElementSibling===h;})()`));
+      await ev("document.getElementById('survivorLink').click()");
+      await sleep(900);
+      const jump = await ev(`(()=>{const t=document.getElementById('firstCalls');const r=t&&t.getBoundingClientRect();return {guide:!document.getElementById('guide').hidden,focus:document.activeElement===t,text:t&&t.textContent,top:r&&Math.round(r.top),h:innerHeight};})()`);
+      check("j", "survivor link opens the Family Guide at \"Start here: the first calls\"", jump.guide && jump.focus && jump.text === "Start here: the first calls" && jump.top >= -5 && jump.top < jump.h / 2, JSON.stringify(jump));
+      await send("Emulation.setEmulatedMedia", { media: "print" });
+      await sleep(300);
+      const printed = (await text()).replace(/\s+/g, " ");
+      check("j", "survivor link and tagline do not print", !printed.includes(top["survivor link"][0]) && !printed.includes(top.tagline[0]) && !printed.includes(top["new headline"][0]));
+      await send("Emulation.setEmulatedMedia", { media: "" });
+      await ev("document.querySelector('[data-view=\"calculator\"]').click()");
+      await ev("scrollTo(0,0)");
+      await sleep(300);
+    }
+
+    if (!smoke) {
       // b. Same family, "in 3 years"
       await ev("document.querySelector('[data-when=\"1\"]').click()");
       await sleep(400);
