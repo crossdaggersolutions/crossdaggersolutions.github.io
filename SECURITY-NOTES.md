@@ -160,3 +160,9 @@ Replaced `survivor-readiness-preview/index.html` with build SR-099F0AA18F. Adds 
 | 14 | Logins | N/A | None |
 
 Also: axe-core 4.10.2 (WCAG 2.1 A/AA) found 0 issues in light and dark mode. Not checked: a real screen reader.
+
+---
+
+## 2026-12-01: test page updated to Survivor Readiness v6.0.1
+
+Replaced `survivor-readiness-preview/index.html` with build SR-512FF788C2. Wording and print only: heading "Estimated monthly income once payments begin" with a separate "Planning date" line (no "right after" wording left, including the chart description and live announcement); the DIC total-rating date sentence now says it is about when the veteran dies; trust lines and the rates/update line also print as normal content at the top of page 1 and the end of the guide, for browsers without page-margin support; "Skip to results" link added as the first keyboard stop. No dollar amounts changed. Policy unchanged. axe-core 4.10.2: 0 issues before and after (desktop and phone, light and dark); keyboard walk passed with visible focus on every stop. 161/161 checks on source, 147/147 on the build; no outside requests, errors or browser storage. Not checked: printing from real Safari or Firefox (owner to test on own devices). Rollback tag `sr-v6.0`. Built by Codex, reviewed and finished by Claude (AI); owner approved.
