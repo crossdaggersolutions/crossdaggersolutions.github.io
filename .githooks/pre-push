@@ -1,0 +1,41 @@
+#!/bin/sh
+# Push guard for the Cross Dagger Solutions website.
+# GitHub can't enforce branch protection on this private repository, so this
+# local hook stands in. It blocks, on this computer only:
+#   - any push to main, unless the owner confirms
+#   - deleting main
+#   - force pushes (history rewrites) to any branch
+# To push main on purpose, either answer the prompt in a terminal, or in PowerShell:
+#   $env:ALLOW_MAIN_PUSH='yes'; git push origin main; Remove-Item Env:ALLOW_MAIN_PUSH
+# This can be bypassed with --no-verify. It catches mistakes; it is not a lock.
+
+zero=0000000000000000000000000000000000000000
+status=0
+while read local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
+  # Force push / history rewrite on any branch
+  if [ "$remote_sha" != "$zero" ] && [ "$local_sha" != "$zero" ]; then
+    if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+      echo "push guard: refusing to rewrite history on $remote_ref (force push)." >&2
+      status=1; continue
+    fi
+  fi
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    if [ "$local_sha" = "$zero" ]; then
+      echo "push guard: refusing to delete main." >&2
+      status=1; continue
+    fi
+    if [ "$ALLOW_MAIN_PUSH" = "yes" ]; then
+      echo "push guard: main push allowed by ALLOW_MAIN_PUSH." >&2
+      continue
+    fi
+    if [ -t 2 ] && (exec </dev/tty) 2>/dev/null; then
+      printf "push guard: you are pushing to main. Type PUSH MAIN to continue: " >&2
+      read answer </dev/tty
+      [ "$answer" = "PUSH MAIN" ] && continue
+    fi
+    echo "push guard: push to main blocked. Merge reviewed work, then push main yourself (see .githooks/pre-push)." >&2
+    status=1
+  fi
+done
+exit $status
