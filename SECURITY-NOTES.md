@@ -101,3 +101,9 @@ Replaced `survivor-readiness-preview/index.html` with build SR-4EF10CB250: foote
 ## 2026-11-30: test page updated to Survivor Readiness v5.5
 
 Replaced `survivor-readiness-preview/index.html` with build SR-57B6567820 (v5.5 pre-test corrections: lowest-income sentence on page 1, "Monthly estimate once payments begin" heading, gap coverage from money available when the drop begins (new optional field, kept on the visitor's device), conditional burial wording citing 38 CFR 3.1704). End date December 31, 2026 confirmed by the owner (controls access, not just the banner). Same protections. 109/109 checks; no console errors or policy violations; printed pages 1 to 3 checked. Who reviewed: Claude (AI); owner approved.
+
+---
+
+## 2026-12-01: test page updated to Survivor Readiness v5.6
+
+Replaced `survivor-readiness-preview/index.html` with build SR-2D1B3355B6 (v5.6: headline now "after your veteran dies"; sample families start with the tax-free box unticked and show "Military retired pay is usually taxable. SBP paid to a survivor is also taxable. DIC is tax-free."; the box changes wording only, not amounts). End date moved by the owner to January 31, 2027 (controls access, not just the banner). Same protections (noindex, hashed-script policy, no network requests). 113/113 checks on source, 110/110 on the build; rendered page and 16-page printed guide checked. Who reviewed: Claude (AI); owner approved.
