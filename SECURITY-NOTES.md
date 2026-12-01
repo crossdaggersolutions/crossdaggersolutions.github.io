@@ -113,3 +113,9 @@ Replaced `survivor-readiness-preview/index.html` with build SR-2D1B3355B6 (v5.6:
 ## 2026-12-01: test page updated to Survivor Readiness v5.7
 
 Replaced `survivor-readiness-preview/index.html` with build SR-2E5E0787A9 (v5.7: comparison tables alternate white and light gray rows, bold column headings, darker row lines in print; the school table is grouped under "Service-connected" and "Not service-connected" headings). Styling and headings only; no amounts, dates or wording changed. End date stays January 31, 2027. Same protections (noindex, hashed-script policy, no network requests). 113/113 checks on source, 110/110 on the build; tables checked at print size in color and grayscale, at phone width, and in a 16-page printed guide. Who reviewed: Claude (AI); owner approved.
+
+---
+
+## 2026-12-01: test page updated to Survivor Readiness v5.8
+
+Replaced `survivor-readiness-preview/index.html` with build SR-4D8C19233C (v5.8: SBP raises counted from the Retiree Account Statement date; timeline rows for each announced yearly raise (December 1 for SBP and VA, January 1 for Social Security); widow(er) Social Security amounts on the same raised basis as the tables; scenario labels "If service-connected" / "If not service-connected"; new gap wording; one typo fixed). Calculation change reviewed against the owner's expected figures (sample: $9,364 / $5,923 headline, $3,584 / $1,823 gap, SBP $1,823). End date stays January 31, 2027. Same protections (noindex, hashed-script policy, no network requests, no browser storage). 134/134 checks on source, 130/130 on the build; rendered page and 16-page printed guide checked. Built by Codex, reviewed by Claude (AI); owner approved.
