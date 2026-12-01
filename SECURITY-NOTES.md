@@ -5,7 +5,8 @@ Kept per `.agents/skills/secure-site-build`. Records what was checked; it does n
 ## Host limits
 
 - Static site on **GitHub Pages** with a custom domain (`CNAME`). GitHub Pages cannot send custom security headers, so each page sets its Content Security Policy and referrer policy with **meta tags**. Meta-tag limits: no `frame-ancestors` (clickjacking protection), no `report-uri`.
-- Pushing `main` publishes the live site. Work on branches; the local `.githooks/pre-push` guard blocks pushes to `main` without the owner's confirmation, and force pushes (`git config core.hooksPath .githooks` in each fresh clone). Server-side branch protection is not enforced on this plan.
+- The live site is published only by the GitHub Actions workflow `.github/workflows/deploy-pages.yml` (Pages source: GitHub Actions; the `github-pages` environment accepts deploys from `main` only, never tags). The `smoke-test` job must pass on the exact files before `deploy` runs.
+- Branch protection on `main` (enforced by GitHub): pull request only, `smoke-test` required, branch up to date, no bypass including admins, no force pushes, no deletions. The local `.githooks/pre-push` guard stays as an extra catch on this computer.
 
 ## Third-party list
 
@@ -172,3 +173,20 @@ Replaced `survivor-readiness-preview/index.html` with build SR-512FF788C2. Wordi
 ## 2026-12-01: test page updated to Survivor Readiness v6.0.2
 
 Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layout and navigation only: under 900px the form now comes before the results; a "See my results: $X/mo" bar is fixed to the bottom on phones (hidden while results are on screen, while a form field has focus, and in the Family Guide view; safe-area padding; viewport meta adds `viewport-fit=cover`); an "Edit my figures" button returns to the last changed field; "Start my family's plan" lands in the first field. New controls are 44px or taller, have visible focus, and do not print. No calculations, wording or print output changed (printed text identical to v6.0.1 apart from the build ID); desktop layout unchanged. Policy unchanged. axe-core 4.10.2: 0 issues (desktop and phone, light and dark). 165/165 checks on source, 147/147 on the build; no outside requests, errors or browser storage. Not checked: real iPhone Safari and Android devices (owner to test). Built by Claude (AI; Codex was out of usage) and owner approved. Rollback tag `sr-v6.0.1`.
+
+---
+
+## 2026-12-01: deploy gate (smoke test before anything goes live)
+
+**What changed:** GitHub Pages switched from "deploy from a branch" to GitHub Actions. `.github/workflows/deploy-pages.yml` runs `smoke-test` on every pull request and on every push to `main`; on `main` it then packages the same files and runs `deploy` only if the smoke test passed. `.github/scripts/smoke-test.mjs` is a copy of `tests/browser-check.mjs` from the survivor-readiness source repo (keep in sync). Branch protection added to `main` (see Host limits). No token or deploy key was created: builds are copied into this repo by hand through a pull request. Published files are the same set as before (everything except dot folders), which still includes `AGENTS.md` and this file.
+**Who reviewed:** checks run by Claude (AI). Owner sign-off: Marcus Lolofie (pending at time of writing).
+
+| Smoke test (on the files about to go live) | Test page | Placeholder |
+|---|---|---|
+| a. Sample family Dec 1, 2026: $9,364 / $5,923; June 2038 to April 2044: $3,584 / $1,823 | Yes | n/a |
+| d. Nothing loaded from outside, no network requests, no storage, form does not submit | Yes | Yes (no forms or scripts) |
+| e. CSP meta: hash-pinned scripts, no 'self' or 'unsafe-inline', connect-src 'none' | Yes | Yes (no scripts allowed) |
+| f. Trust lines, not-affiliated line, error email, rates line on screen and in print | Yes | n/a |
+
+**Proof:** PR #2 replaced the test page with a build whose 2027 raise was 3.7% (headline $9,366 / $5,925). `smoke-test` failed (20/22), it showed as Required, and the merge button was disabled. Closed without merging; nothing deployed. PR #1 (this gate) passed and deployed build SR-7066232B94 through the gate (run #3). Rollback steps: `ROLLBACK.md` in the source repo.
+**Note:** the smoke test pins the clock to 2026-12-01 so the sample figures and the test page end date do not depend on the day it runs.
