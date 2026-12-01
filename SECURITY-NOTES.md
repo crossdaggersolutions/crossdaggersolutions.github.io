@@ -79,3 +79,13 @@ Fonts are self-hosted in `fonts/` (see 2026-11-30 below).
 | 14 | Wrong-user test | N/A | No logins. |
 
 **Going live:** merging into `main` and pushing publishes `https://crossdaggersolutions.com/survivor-readiness-preview/`. Needs the owner's go-ahead and the push guard confirmation.
+
+---
+
+## 2026-11-30: test page updated to Survivor Readiness v5.4
+
+**What changed (branch `update/survivor-readiness-v5.4`):** replaced `survivor-readiness-preview/index.html` with build SR-87B4884DAB (v5.4: new first screen, income summary on screen and printed page 1, "Page X of Y" print footer, wider Child columns). Same protections as before: `noindex, nofollow, noarchive`, "please don't share" banner, end date December 31, 2026, strict policy (`default-src 'none'`, scripts by SHA-256 hash). No other file changed.
+
+**Checks:** 90/90 engine checks on this exact build; no console errors or policy violations; no off-site requests; printed PDFs checked for the page-1 content and page footers with no file path (recorded in the Survivor Readiness repo). Who reviewed: Claude (AI); owner approved publishing.
+
+**Rollback:** `git revert <merge commit>` on a branch, merge, push.
