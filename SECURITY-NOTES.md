@@ -53,7 +53,7 @@ Fonts are self-hosted in `fonts/` (see 2026-11-30 below).
 
 ## 2026-11-30: add unlisted Survivor Readiness test page
 
-**What changed (branch `feature/survivor-readiness-preview-2`, built on `fix/self-host-fonts`):** new page `survivor-readiness-preview/index.html`, the scrambled public build of Survivor Readiness (build SR-D2FD62A74A, from the private `survivor-readiness` repo) with `noindex, nofollow, noarchive` and a "test version, please don't share" banner. Not linked from any page, not in `sitemap.xml`, not named in `robots.txt` (that file is public and would advertise the path). No other file changed.
+**What changed (branch `feature/survivor-readiness-preview-2`, built on `fix/self-host-fonts`):** new page `survivor-readiness-preview/index.html`, the scrambled public build of Survivor Readiness (build SR-52C24567C2, from the private `survivor-readiness` repo) with `noindex, nofollow, noarchive`, a "test version, please don't share" banner, and an end date: after December 31, 2026 (visitor's clock) the page hides the tool and shows "This test has ended". Not linked from any page, not in `sitemap.xml`, not named in `robots.txt` (that file is public and would advertise the path). No other file changed.
 
 **Unlisted is not private.** Anyone with the link can open it, and this repository is public, so the file is visible on GitHub. The page holds no personal data; visitors' figures never leave their browser.
 
