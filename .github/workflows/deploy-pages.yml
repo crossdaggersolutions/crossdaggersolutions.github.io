@@ -1,0 +1,53 @@
+# The only way this site goes live: GitHub Pages is set to deploy from GitHub Actions.
+# Pull requests run the smoke test (required by branch protection on main).
+# A push to main (a merged pull request) runs the smoke test on the exact files it is about
+# to publish, and deploys only if every check passes. Tags never trigger a deploy.
+name: Smoke test and deploy
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  smoke-test:
+    name: smoke-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Collect the files that will go live
+        run: |
+          mkdir _site
+          rsync -a --exclude='.*' --exclude='_site' ./ _site/
+          ls _site
+      - name: Smoke test on the files that will go live
+        run: |
+          node .github/scripts/smoke-test.mjs _site/survivor-readiness-preview/index.html --smoke
+          node .github/scripts/smoke-test.mjs _site/survivor-readiness/index.html --smoke
+      - name: Package the site for Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: smoke-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
