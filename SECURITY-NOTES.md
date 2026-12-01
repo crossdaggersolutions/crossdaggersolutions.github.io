@@ -48,3 +48,34 @@ Fonts are self-hosted in `fonts/` (see 2026-11-30 below).
 | 14 | Wrong-user test | N/A | No logins. |
 
 **Known gaps / not checked:** link crawl; GitHub Pages HTTPS setting; `'unsafe-inline'` in script/style; no frame-ancestors via meta tag.
+
+---
+
+## 2026-11-30: add unlisted Survivor Readiness test page
+
+**What changed (branch `feature/survivor-readiness-preview-2`, built on `fix/self-host-fonts`):** new page `survivor-readiness-preview/index.html`, the scrambled public build of Survivor Readiness (build SR-52C24567C2, from the private `survivor-readiness` repo) with `noindex, nofollow, noarchive`, a "test version, please don't share" banner, and an end date: after December 31, 2026 (visitor's clock) the page hides the tool and shows "This test has ended". Not linked from any page, not in `sitemap.xml`, not named in `robots.txt` (that file is public and would advertise the path). No other file changed.
+
+**Unlisted is not private.** Anyone with the link can open it, and this repository is public, so the file is visible on GitHub. The page holds no personal data; visitors' figures never leave their browser.
+
+**Who reviewed:** checks run by Claude (AI). Owner sign-off: Marcus Lolofie (pending at time of writing).
+
+**Triage:** collects nothing; shows benefit estimates computed in the visitor's browser. If wrong: a test family misreads an estimate (testers are told it is a test). Signer: Marcus Lolofie. No logins, database, payments or uploads.
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 1 | Secrets | Pass | History pattern scan: 0. |
+| 2 | Browser storage | Pass | None used. |
+| 3 | Third parties | Pass | Page loads nothing off-site; policy `default-src 'none'`. |
+| 4 | Integrity on outside scripts | N/A | None. |
+| 5 | CSP | Pass, noted exception | Scripts allowed only by SHA-256 hash; `style-src 'unsafe-inline'` justified in the Survivor Readiness repo notes. 0 violations. |
+| 6 | HTTPS / mixed content | Pass (page) | No `http://` URLs. |
+| 7 | Forms | Pass | The page's form never submits (`form-action 'none'`). |
+| 8 | Images | Pass | Logo embedded as data, no metadata chunks. |
+| 9 | Private details | Pass | No family data, address or personal contact. Agency phone numbers only. |
+| 10 | AGENTS.md content rules | Pass, two questions | No em dashes, no SDVOSB/certified-status wording, no prices. Owner to confirm: (a) official terms "retired pay"/"retiree"; (b) federal agency phone numbers in benefit content. |
+| 11 | Rebuild | Pass | Clean rebuild of the page passed 72/72 checks (Survivor Readiness repo). |
+| 12 | Rollback | Pass | Before merge: delete the branch. After: `git revert <merge commit>`, merge, push. |
+| 13 | Links | Pass | 9 outbound source links checked (Survivor Readiness repo). |
+| 14 | Wrong-user test | N/A | No logins. |
+
+**Going live:** merging into `main` and pushing publishes `https://crossdaggersolutions.com/survivor-readiness-preview/`. Needs the owner's go-ahead and the push guard confirmation.
