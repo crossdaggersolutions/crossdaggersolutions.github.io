@@ -107,3 +107,9 @@ Replaced `survivor-readiness-preview/index.html` with build SR-57B6567820 (v5.5 
 ## 2026-12-01: test page updated to Survivor Readiness v5.6
 
 Replaced `survivor-readiness-preview/index.html` with build SR-2D1B3355B6 (v5.6: headline now "after your veteran dies"; sample families start with the tax-free box unticked and show "Military retired pay is usually taxable. SBP paid to a survivor is also taxable. DIC is tax-free."; the box changes wording only, not amounts). End date moved by the owner to January 31, 2027 (controls access, not just the banner). Same protections (noindex, hashed-script policy, no network requests). 113/113 checks on source, 110/110 on the build; rendered page and 16-page printed guide checked. Who reviewed: Claude (AI); owner approved.
+
+---
+
+## 2026-12-01: test page updated to Survivor Readiness v5.7
+
+Replaced `survivor-readiness-preview/index.html` with build SR-2E5E0787A9 (v5.7: comparison tables alternate white and light gray rows, bold column headings, darker row lines in print; the school table is grouped under "Service-connected" and "Not service-connected" headings). Styling and headings only; no amounts, dates or wording changed. End date stays January 31, 2027. Same protections (noindex, hashed-script policy, no network requests). 113/113 checks on source, 110/110 on the build; tables checked at print size in color and grayscale, at phone width, and in a 16-page printed guide. Who reviewed: Claude (AI); owner approved.
