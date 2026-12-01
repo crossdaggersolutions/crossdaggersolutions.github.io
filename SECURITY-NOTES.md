@@ -131,3 +131,32 @@ Replaced `survivor-readiness-preview/index.html` with build SR-EACD2B0612 (v5.9:
 ## 2026-12-01: test page updated to Survivor Readiness v6.0 (pre-launch hardening)
 
 Replaced `survivor-readiness-preview/index.html` with build SR-099F0AA18F. Adds trust lines ("Official site: https://crossdaggersolutions.com/survivor-readiness/. We never ask for your Social Security number or account numbers." and a not-affiliated line) on screen and on every printed page; a printed footer on every page built from the rate data; an error-report mailto line. Policy (meta tag; GitHub Pages cannot send headers) is now `default-src 'none'; script-src <SHA-256 hashes>; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'`. `'self'` deliberately not added. `frame-ancestors` not set: it is ignored in a meta tag and needs a response header this host can't send. Accessibility: axe-core 4.10.2 (WCAG 2.1 A/AA) found 1 serious issue in v5.9 (keyboard access to sideways-scrolling tables), 0 in v6.0, desktop and phone, light and dark; manual checks for labels, keyboard, focus, contrast, table headers, chart text alternative and live announcements passed (no real screen reader test). Sample totals unchanged. Save, Open, Print, sample and guide tested under the policy: no violations, errors, outside requests or browser storage. Rollback tag `sr-v5.9`. Built by Codex, reviewed and finished by Claude (AI); owner approved.
+
+---
+
+## 2026-12-01: Survivor Readiness placeholder page
+
+**What changed:** new page `survivor-readiness/index.html` at https://crossdaggersolutions.com/survivor-readiness/, the official address printed in every Survivor Readiness guide. Text only: opens to the public in 2027, invited testers use the link in their invitation, the "never ask for your Social Security number" line and the not-affiliated line. No link to the test page. `noindex, nofollow, noarchive`; not added to `sitemap.xml` or `robots.txt`. No other file changed. Owner requested it; reviewed by Claude (AI); owner approved publishing.
+
+**Triage:** collects nothing; displays fixed text only. If wrong: a visitor sees outdated wording; no data at risk. Signs for it: the owner. No logins, database, payments or uploads.
+
+**Policy (meta tag; the host cannot send headers):** `default-src 'none'; style-src 'sha256-SlHqZ1QTT92jN5NatkfHPBeSej+0ZuIXInbW66gYjLU='; img-src 'none'; font-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'`. No scripts at all; the one inline style is allowed by its hash; fonts fall back to the visitor's own system fonts. `frame-ancestors` not set (ignored in a meta tag).
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 1 | No secrets | Pass | New file read in full; plain text, no keys or tokens |
+| 2 | Nothing stored in the browser | Pass | No scripts on the page |
+| 3 | Third-party list complete | Pass | No outside requests; page loads only itself |
+| 4 | Outside scripts pinned | N/A | None |
+| 5 | CSP present and tight | Pass | `default-src 'none'`, style allowed by hash only, no wildcards, no unsafe-inline |
+| 6 | HTTPS, no mixed content | Pass | Checked on the live page after publishing |
+| 7 | Forms | N/A | None |
+| 8 | Image metadata | N/A | No images |
+| 9 | No private details | Pass | Only the legal name; no address, phone or email |
+| 10 | AGENTS.md content rules | Pass | Legal name "Cross Dagger Solutions L.L.C.", no em dashes, no status or certification wording, no prices |
+| 11 | Rebuild from clean copy | Pass | Static file, no build step |
+| 12 | Rollback | Pass | `git revert` the merge commit, or delete `survivor-readiness/` and push; previous site state is tag `sr-v6.0` |
+| 13 | Links and pages work | Pass | One link (home page) checked live |
+| 14 | Logins | N/A | None |
+
+Also: axe-core 4.10.2 (WCAG 2.1 A/AA) found 0 issues in light and dark mode. Not checked: a real screen reader.
