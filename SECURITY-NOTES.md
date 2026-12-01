@@ -89,3 +89,9 @@ Fonts are self-hosted in `fonts/` (see 2026-11-30 below).
 **Checks:** 90/90 engine checks on this exact build; no console errors or policy violations; no off-site requests; printed PDFs checked for the page-1 content and page footers with no file path (recorded in the Survivor Readiness repo). Who reviewed: Claude (AI); owner approved publishing.
 
 **Rollback:** `git revert <merge commit>` on a branch, merge, push.
+
+---
+
+## 2026-11-30: test page adds paid-use terms and attribution
+
+Replaced `survivor-readiness-preview/index.html` with build SR-4EF10CB250: footer now states the tool is free for a family's own planning and that paid services, workshops or client appointments need a license from Cross Dagger Solutions L.L.C.; adds a client-use contact line (approved email and phone) and "Created with Survivor Readiness by Cross Dagger Solutions" on screen and on every printed page. No prices shown. Same protections (noindex, end date December 31, 2026, hashed-script policy). 90/90 checks; no console errors or policy violations; printed footer checked. Who reviewed: Claude (AI); owner approved.
