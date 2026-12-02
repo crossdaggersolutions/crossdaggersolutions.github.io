@@ -33,6 +33,8 @@ jobs:
         run: |
           node .github/scripts/smoke-test.mjs _site/survivor-readiness-preview/index.html --smoke
           node .github/scripts/smoke-test.mjs _site/survivor-readiness/index.html --smoke
+      - name: Content rules on the main site pages (AGENTS.md)
+        run: node .github/scripts/content-rules.mjs _site
       - name: Package the site for Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
