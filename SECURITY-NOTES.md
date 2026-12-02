@@ -221,3 +221,21 @@ Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layou
 **Known gaps / not checked:** screen reader read-through; 400% zoom by hand; LinkedIn link.
 
 **Mistakes on this job:** first test run passed a relative folder path and served 404s (test tool, not the site); rerun with an absolute path. Rule: always pass absolute paths to the check scripts.
+
+---
+
+## 2026-12-02: remove security and protective work from the site
+
+**What changed (branch `content/remove-security-work`):** owner instruction "No security or protective work on the site". Homepage "Cross Dagger work in 2026" list: removed "Critical-infrastructure physical security for a regional power utility" and "Protective security for K-12 graduation events" (the Aspen line was removed 2026-12-01). Risk assessment page, "Where this experience comes from": removed the same power-utility line. No other text changed.
+
+**Triage:** data level 0; public copy only. Signer: Marcus Lolofie. **Reviewed:** checks by Claude (AI); owner sign-off pending.
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 3 | Third parties | Pass | Both changed pages: 0 off-site requests, 0 cookies, 0 storage. |
+| 5 | CSP | Pass | 0 violations. |
+| 10 | AGENTS.md content rules | Pass | No em dashes, retired, SDVOSB, clearance, service-disabled. |
+| 13 | Links | Pass | No broken internal links; structured data valid. |
+| - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on both pages, desktop and phone. |
+
+**Open for owner:** "Force-protection procedures ... red-cell tested" (homepage stat and risk page) and the partner line "when a client is flagged for a continuity or security gap, introduce us" were left unchanged.
