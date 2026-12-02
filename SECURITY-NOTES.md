@@ -239,3 +239,19 @@ Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layou
 | - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on both pages, desktop and phone. |
 
 **Open for owner:** "Force-protection procedures ... red-cell tested" (homepage stat and risk page) and the partner line "when a client is flagged for a continuity or security gap, introduce us" were left unchanged.
+
+---
+
+## 2026-12-02: course name, VALEX entry, partner line, automated content-rule check
+
+**What changed (branch `fix/course-name-valex`):** "Combat Warfighter Instructor Course" to "Cadet Warfighter Instructor Course" (homepage 2026 list, training page "Recent work"; no other occurrence in the repo). Homepage 2026 list: added "Observer/Controller, Fall Validation Exercise (VALEX), U.S. Air Force Academy: exercise of approximately 4,000 cadets" (prime contractor not named). Partner line: "a continuity or security gap" to "a continuity or risk gap". Force-protection stat unchanged (owner decision). New `.github/scripts/content-rules.mjs` (no dependencies) runs in the `smoke-test` job before deploy and fails on: em dashes, "Combat Warfighter", "retired", SDVOSB, service-disabled, clearance, "-certified", security or protective work wording, legal-name variants, mid-sentence "Veteran-owned", any phone other than 719-357-6077, any email other than marcuslolofie@crossdaggersolutions.com. Scope: top-level pages, `llms.txt`, `sitemap.xml`; survivor-readiness folders excluded.
+
+**Triage:** data level 0; public copy and a build check. Signer: Marcus Lolofie. **Reviewed:** checks by Claude (AI); owner sign-off pending.
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 2, 3 | Storage, third parties | Pass | All 10 pages: 0 off-site requests, 0 cookies, 0 storage. |
+| 5 | CSP | Pass | 0 violations. |
+| 10 | AGENTS.md content rules | Pass | New script: 12 files, 12 rules, 0 failures. Tested against a deliberately broken copy: every rule fired. |
+| 13 | Links | Pass | No broken internal links; booking and Credly links open; structured data valid. |
+| - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on all 10 pages, desktop and phone. |
