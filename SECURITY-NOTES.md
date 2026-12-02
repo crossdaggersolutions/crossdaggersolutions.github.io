@@ -273,3 +273,5 @@ Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layou
 | - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on all 10 pages, desktop and phone; one h1 and no skipped levels per page; every Tab stop has a visible focus outline; skip link added on the homepage; no horizontal overflow at 375 px; hero and dark-section text measured against real pixels. |
 
 **Google Calendar booking page:** the owner updated its description to show 719-357-6077 (reported by the owner 2026-12-02; done outside the repository, not checked by the agent). No site change needed.
+
+**2026-12-02 addendum (same branch):** continuity readiness snapshot card: owner-supplied line "Fixed fee, set by the size of your organization. A 30-minute call gets you a written quote." and a "Book a call" button to the existing Google Calendar booking link. `content-rules.mjs` now also fails on dollar figures (the founder's "$4M+ in equipment" Army record is the one allowed figure), "starting at"/"starting from", and hourly rates (15 rules). Checks: content rules pass; homepage axe 0, desktop and phone; 0 off-site requests, cookies, storage.
