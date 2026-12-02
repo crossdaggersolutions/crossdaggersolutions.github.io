@@ -21,9 +21,10 @@ const rules = [
   ["no security or protective work", /protective security|executive (?:and event )?security|event security|physical security for|security services|\barmed\b/gi],
   ["legal name is \"Cross Dagger Solutions L.L.C.\"", /Cross Dagger Solutions,? (?:LLC\b|L\.L\.C(?!\.)|Inc\b)/g],
   ["\"veteran-owned\" lowercase except at the start of a sentence or line", /(?<=[A-Za-z0-9,;·][ \t]*)Veteran-owned/g],
-  ["no prices: dollar figures (the founder's $4M+ equipment record is allowed)", /\$\s?\d(?![0-9.,]*[KkMm]?\+?(?:<[^>]+>)? in equipment)[0-9.,]*/g],
+  ["no prices: dollar figures (the founder's \"$4M+ in weapons systems and equipment\" Army record is allowed)", /\$\s?\d(?![0-9.,]*[KkMm]?\+?(?:<[^>]+>)*\s*in weapons systems and equipment under direct accountability)[0-9.,]*/g],
   ["no prices: \"starting at\"", /\bstarting (?:at|from)\b/gi],
   ["no hourly rates", /\bhourly\b|\bper hour\b|\/\s?(?:hr|hour)\b/gi],
+  ["no \"zero loss\" claim", /\bzero loss\b/gi],
   ["only phone 719-357-6077", /\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b|tel:\+?\d+/g, m => m !== PHONE && m !== TEL],
   ["only email marcuslolofie@crossdaggersolutions.com", /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, m => m !== "marcuslolofie@crossdaggersolutions.com"],
 ];
