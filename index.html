@@ -267,7 +267,7 @@ h3{font-family:var(--f-head);font-weight:700;font-size:26px;text-transform:upper
 .stat span{display:block;font-size:14.5px;color:var(--on-dark-muted);margin-top:6px;max-width:30ch}
 .note{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:#8B9099;margin-top:14px}
 .recent{margin-top:28px}
-.recent h4{margin:0 0 8px;font-family:var(--f-head);font-size:19px;text-transform:uppercase;letter-spacing:.04em}
+.recent h3,.recent h4{margin:0 0 8px;font-family:var(--f-head);font-size:19px;line-height:1.6;text-transform:uppercase;letter-spacing:.04em}
 .recent ul{margin:0;padding-left:18px;color:#D5D8DD;font-size:15px}
 .recent li{margin:5px 0}
 .recent li::marker{color:var(--brass)}
@@ -338,6 +338,13 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
   .bio-top{grid-template-columns:1fr}
   .headshot{width:160px;height:200px}
 }
+/* Accessibility (WCAG 2.1 AA): brass text on light backgrounds uses a darker brass for contrast */
+:root{--brass-ink:#86601C}
+.thesis h1 span,.statement em,.pillar:nth-child(2) .word,.svc .cred,.steps li.decide::before,.tt-steps li::before,section:not(.command) .para .num{color:var(--brass-ink)}
+a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
+.nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible,.hero a:focus-visible,.page-head a:focus-visible,.why a:focus-visible,.command a:focus-visible,.start a:focus-visible,.handling a:focus-visible,footer a:focus-visible{outline-color:var(--brass)}
+.hero .motto-line,.offer .k,.offer .go{color:#C99536}
+.portrait figcaption{background:rgba(22,24,28,.82);padding:8px 10px;right:18px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Cross Dagger Solutions L.L.C.","url":"https://crossdaggersolutions.com/","logo":"https://crossdaggersolutions.com/logo-square.png","image":"https://crossdaggersolutions.com/og-image.png","description":"Veteran-owned consulting firm providing business continuity, risk assessment, training program design and program advisory. Based in Colorado Springs, serving clients nationwide.","email":"marcuslolofie@crossdaggersolutions.com","telephone":"+1-719-357-6077","areaServed":"US","sameAs":["https://www.linkedin.com/company/crossdaggersolutions"],"address":{"@type":"PostalAddress","addressLocality":"Colorado Springs","addressRegion":"CO","addressCountry":"US"},"founder":{"@type":"Person","name":"Marcus Lolofie","jobTitle":"Founder and Principal Consultant","sameAs":["https://www.linkedin.com/in/marcuslolofie"]}}
@@ -374,12 +381,12 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
     <img class="mark" src="logo-white.png" alt="Cross Dagger Solutions" width="1200" height="561">
     <p class="motto-line"><span></span>Prepare. Adapt. Overcome.<span></span></p>
     <p class="lead-sb">No plan yet? We'll build your first one.</p>
-    <p class="plain">Keep your organization running when something goes wrong.<br>Continuity plans, risk assessments and training, led by a retired U.S. Army leader.</p>
+    <p class="plain">Keep your organization running when something goes wrong.<br>Continuity plans, risk assessments and training, led by a U.S. Army veteran.</p>
     <div class="ctas">
       <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a 30-minute discovery call</a>
       <a class="btn btn-ghost" href="#why">Why Cross Dagger</a>
     </div>
-    <div class="offer" aria-label="What we do">
+    <div class="offer" role="group" aria-label="What we do">
       <a href="business-continuity-planning.html"><span class="k">01</span><h2>Business Continuity</h2><p>Know what would stop you and how long you can tolerate it, with a plan your team can actually run.</p><span class="go">Impact analysis · Continuity plans · Tabletops</span></a>
       <a href="risk-assessment.html"><span class="k">02</span><h2>Risk Assessment</h2><p>A scored risk register and a prioritized mitigation plan with named owners.</p><span class="go">Physical · Personnel · Operational</span></a>
       <a href="training-program-design.html"><span class="k">03</span><h2>Training &amp; Capability</h2><p>Build training your people can run to a standard, and the instructors to run it.</p><span class="go">Curriculum · Instructors · Assessment</span></a>
@@ -390,7 +397,7 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
   </div>
   <div class="creds">
     <ul>
-      <li><b>Retired U.S. Army</b> 21+ years service</li>
+      <li><b>U.S. Army veteran</b> 21+ years service</li>
       <li><b>CBCP</b> DRI International</li>
       <li><b>CRMP</b> DRI International</li>
       <li><b>PMP</b> PMI</li>
@@ -405,7 +412,7 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
   <div class="wrap">
     <h1><span class="kicker">Business continuity planning &amp; risk assessment</span>Find what would stop you. <span>Fix it first.</span></h1>
     <p class="lede">We find what would stop your organization, help you decide what to fix first, and train your people to respond. You get evidence, named owners and a plan your team can actually run.</p>
-    <p class="founder"><b>Led by Marcus Lolofie:</b> Retired U.S. Army leader with more than 21 years of planning operations and managing risk, including 15 years in Special Forces.</p>
+    <p class="founder"><b>Led by Marcus Lolofie:</b> U.S. Army veteran with more than 21 years of planning operations and managing risk, including 15 years in Special Forces.</p>
   </div>
 </section>
 <section class="situation" id="situation">
@@ -435,7 +442,7 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
         <li>Organizations hosting high-visibility events</li>
         <li>Teams building repeatable internal training</li>
         <li>Training organizations and defense contractors that need an experienced training advisor</li>
-        <li>Prime contractors and continuity firms that need certified subcontract support</li>
+        <li>Prime contractors and continuity firms that need subcontract support from a CBCP and CRMP credential holder</li>
       </ul>
     </aside>
   </div>
@@ -590,7 +597,7 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
         <p class="canon">Senior Special Operations and strategic planning leader with 15 years of Army Special Forces experience and more than 21 years of active-duty military service.</p>
           </div>
         </div>
-        <div class="cred-badges" aria-label="Credential badges">
+        <div class="cred-badges" role="group" aria-label="Credential badges">
           <a href="https://www.credly.com/badges/c9d456a1-05a2-40b8-adef-6c14646c6b53/public_url" title="Verify CBCP credential on Credly"><img src="badge-cbcp.png" alt="DRI International CBCP Certified badge, verify on Credly" width="76" height="76"></a>
           <a href="https://www.credly.com/badges/e5dcd34f-3b20-4c2d-a738-5b9fd2878385/public_url" title="Verify CRMP credential on Credly"><img src="badge-crmp.png" alt="DRI International CRMP Certified badge, verify on Credly" width="76" height="76"></a>
           <a href="https://www.credly.com/badges/1fcd0dd6-4ca5-45ec-8e91-77669d8b90e6/public_url" title="Verify PMP credential on Credly"><img src="badge-pmp.png" alt="PMI Project Management Professional badge, verify on Credly" width="76" height="76"></a>
@@ -609,12 +616,11 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
         </div>
         <p class="note">Figures above: founder's U.S. Army record.</p>
         <div class="recent">
-          <h4>Cross Dagger work in 2026 (via subcontract)</h4>
+          <h3>Cross Dagger work in 2026 (via subcontract)</h3>
           <ul>
             <li>Instructor and evaluator, Combat Warfighter Instructor Course, U.S. Air Force Academy</li>
             <li>Critical-infrastructure physical security for a regional power utility</li>
             <li>Protective security for K-12 graduation events</li>
-            <li>Executive and event security for a Fortune 25 company's offsite in Aspen, CO</li>
           </ul>
         </div>
       </div>
@@ -642,8 +648,8 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
   <div class="wrap">
     <img src="logo-white.png" alt="Cross Dagger Solutions" width="81" height="38">
     <span class="motto">Prepare. Adapt. Overcome.</span>
-    <span>© 2026 Cross Dagger Solutions L.L.C. · Veteran-owned · Based in Colorado Springs · Serving clients nationwide</span>
-    <span class="flinks"><a href="business-continuity-planning.html">Continuity planning</a> · <a href="risk-assessment.html">Risk assessment</a> · <a href="tabletop-exercise.html">Tabletop exercises</a> · <a href="training-program-design.html">Training design</a> · <a href="program-advisory.html">Program advisory</a> · <a href="about.html">Our story</a> · <a href="privacy.html">Privacy</a></span>
+    <span>© 2026 Cross Dagger Solutions L.L.C. · veteran-owned · Based in Colorado Springs · Serving clients nationwide</span>
+    <span class="flinks"><a href="business-continuity-planning.html">Continuity planning</a> · <a href="risk-assessment.html">Risk assessment</a> · <a href="tabletop-exercise.html">Tabletop exercises</a> · <a href="training-program-design.html">Training design</a> · <a href="program-advisory.html">Program advisory</a> · <a href="about.html">Our story</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
   </div>
 </footer>
 
