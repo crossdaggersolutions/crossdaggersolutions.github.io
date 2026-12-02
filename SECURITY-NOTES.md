@@ -190,3 +190,34 @@ Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layou
 
 **Proof:** PR #2 replaced the test page with a build whose 2027 raise was 3.7% (headline $9,366 / $5,925). `smoke-test` failed (20/22), it showed as Required, and the merge button was disabled. Closed without merging; nothing deployed. PR #1 (this gate) passed and deployed build SR-7066232B94 through the gate (run #3). Rollback steps: `ROLLBACK.md` in the source repo.
 **Note:** the smoke test pins the clock to 2026-12-01 so the sample figures and the test page end date do not depend on the day it runs.
+
+---
+
+## 2026-12-01: privacy notice, Terms page, wording, accessibility (WCAG 2.1 AA)
+
+**What changed (branch `feature/legal-accessibility`):** "retired" to "veteran" (homepage x3, About title and share title, `llms.txt`); privacy notice: fonts sentence removed (fonts are self-hosted, no outside font request on any page), stray double period fixed, effective date December 1, 2026; "certified subcontract support" to "subcontract support from a CBCP and CRMP credential holder" (homepage and program advisory page); homepage 2026 work list: Aspen offsite line removed (owner to supply new wording); footer "Veteran-owned" lowercased mid-line on all 10 pages; new `terms.html` (owner's draft text, for attorney review) and a Terms link beside Privacy in every footer; sitemap updated; accessibility fixes (darker brass on light backgrounds, focus outline color, hero brass, caption backing, one heading level, two `role="group"`). Results in `.audits/2026-12-01-wcag/` (not published). `/survivor-readiness/` and `/survivor-readiness-preview/` not touched.
+
+**Triage:** data level 0 (public site copy). Collects nothing; no logins, database, payments or uploads. If wrong: a visitor misreads the privacy notice or terms, or cannot read or reach part of a page. Review level: signer review plus attorney review of the Terms. Signer: Marcus Lolofie.
+
+**Who reviewed:** checks run by Claude (AI). Owner sign-off: Marcus Lolofie (pending).
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 1 | No secrets in repo or history | Not re-run | No secrets-relevant files changed. Last full-history scan 2026-11-30. |
+| 2 | Nothing sensitive in browser storage | Pass | All 10 pages in headless Chrome: 0 localStorage, 0 sessionStorage, 0 cookies. Code search: no storage or cookie calls. |
+| 3 | Third-party list complete | Pass | All 10 pages: 0 requests to any host other than the site. Outbound links only (Google Calendar booking, Credly, LinkedIn, mailto, tel). |
+| 4 | Outside scripts pinned with integrity | N/A | No off-site scripts or stylesheets. |
+| 5 | CSP present and tight | Pass, noted exception unchanged | `terms.html` copies the existing policy. 0 violations on all 10 pages. `'unsafe-inline'` remains as noted 2026-11-30. |
+| 6 | HTTPS, no mixed content | Pass (pages) | No `http://` resource URLs. 0 console errors. |
+| 7 | Forms | N/A | No forms. |
+| 8 | Images carry no metadata | N/A | No images changed. |
+| 9 | No private details published | Pass | No street address; only 719-357-6077 and marcuslolofie@crossdaggersolutions.com. |
+| 10 | AGENTS.md content rules | Pass | No em dashes, no SDVOSB, service-disabled or clearance wording, no "retired". "certified" appears only inside official credential names (Certified Business Continuity Professional, Certified Risk Management Professional, badge descriptions); page descriptions now say "credential holder". Legal name "Cross Dagger Solutions L.L.C." used in all 24 places it appears, including Terms, privacy notice, footers and structured data. Privacy notice booking fields confirmed by owner (first name, last name, email, topic, organization). |
+| 11 | Rebuild | Pass | No build step. |
+| 12 | Rollback | Pass | Before merge: delete the branch. After: `git revert <merge commit>` on a branch, pull request, merge. |
+| 13 | Links and pages work | Pass | Internal links crawled on all 10 pages: none broken. Credly CBCP, CRMP and PMP links open badges issued to Marcus Lolofie. Booking link opens the Google Calendar booking page. LinkedIn blocks automated checks (HTTP 999), not verified. |
+| 14 | Wrong-user test | N/A | No logins. |
+
+**Known gaps / not checked:** screen reader read-through; 400% zoom by hand; LinkedIn link.
+
+**Mistakes on this job:** first test run passed a relative folder path and served 404s (test tool, not the site); rerun with an absolute path. Rule: always pass absolute paths to the check scripts.

@@ -1,0 +1,1339 @@
+{
+ "base": "http://127.0.0.1:51039/",
+ "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+ "axe": "axe-core 4.10.3, tags wcag2a wcag2aa wcag21a wcag21aa",
+ "pages": {
+  "404.html": {
+   "offsite": [],
+   "requests": 9,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Page Not Found | Cross Dagger Solutions",
+   "headings": [
+    "H1: Page not found"
+   ],
+   "tabStops": 16,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "about.html": {
+   "offsite": [],
+   "requests": 10,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "About Marcus Lolofie, U.S. Army Veteran | Cross Dagger",
+   "headings": [
+    "H1: Why Cross Dagger",
+    "H2: Talk through what would stop your organization."
+   ],
+   "tabStops": 15,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "count": 2,
+       "nodes": [
+        {
+         "target": "figcaption",
+         "text": "Marcus LolofieFounder &amp; Principal Co",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "8.6pt (11.5px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "figcaption > b",
+         "text": "Marcus Lolofie",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "count": 2,
+       "nodes": [
+        {
+         "target": "figcaption",
+         "text": "Marcus LolofieFounder &amp; Principal Co",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "8.6pt (11.5px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "figcaption > b",
+         "text": "Marcus Lolofie",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "business-continuity-planning.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "IBM Plex Sans 600",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Business Continuity Planning & BIA | Cross Dagger Solutions",
+   "headings": [
+    "H1: Business continuity planning and business impact analysis",
+    "H2: The problem it solves",
+    "H2: How it works",
+    "H2: What you could receive",
+    "H3: Business impact analysis",
+    "H3: Continuity plan or playbook",
+    "H3: Good fit if",
+    "H3: Not sure where to start?",
+    "H2: Who does the work",
+    "H2: Start with a 30-minute discovery call."
+   ],
+   "tabStops": 18,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "index.html": {
+   "offsite": [],
+   "requests": 14,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "IBM Plex Sans 600",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Business Continuity & Risk Assessment | Cross Dagger Solutions",
+   "headings": [
+    "H2: Business Continuity",
+    "H2: Risk Assessment",
+    "H2: Training & Capability",
+    "H2: Program & Operations Advisory",
+    "H1: Business continuity planning & risk assessmentFind what woul",
+    "H2: Most gaps surface in the middle of a disruption",
+    "H3: What stops first?",
+    "H3: How long can you tolerate it?",
+    "H3: Who decides?",
+    "H2: Why Cross Dagger?",
+    "H3: Prepare.",
+    "H3: Adapt.",
+    "H3: Overcome.",
+    "H2: Four services, one discipline",
+    "H3: Business Continuity",
+    "H3: Risk Assessment",
+    "H3: Training & Capability",
+    "H3: Program & Operations Advisory",
+    "H4: Tabletop exercise + AAR",
+    "H4: Continuity readiness snapshot",
+    "H4: Advisor by the day",
+    "H3: How an engagement runs",
+    "H2: How we protect you during and after the work",
+    "H3: What you can expect",
+    "H4: Fixed scope, in writing",
+    "H4: One sponsor, clear decisions",
+    "H4: Honest boundaries",
+    "H3: How we handle your information",
+    "H2: Founder-led. The person who scopes it delivers it.",
+    "H3: Cross Dagger work in 2026 (via subcontract)",
+    "H3: Start with a 30-minute discovery call"
+   ],
+   "tabStops": 44,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "count": 37,
+       "nodes": [
+        {
+         "target": ".motto-line",
+         "text": "Prepare. Adapt. Overcome.",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".lead-sb",
+         "text": "No plan yet? We'll build your first one.",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "22.5pt (30px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": ".plain",
+         "text": "Keep your organization running when some",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "15.0pt (20px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".ctas > .btn-brass[target=\"_blank\"][rel=\"noopener\"]",
+         "text": "Book a 30-minute discovery call",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "13.5pt (18px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".btn-ghost",
+         "text": "Why Cross Dagger",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "13.5pt (18px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > .k",
+         "text": "01",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > h2",
+         "text": "Business Continuity",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "18.2pt (24.32px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > p",
+         "text": "Know what would stop you and how long yo",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > .go",
+         "text": "Impact analysis · Continuity plans · Tab",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > .k",
+         "text": "02",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > h2",
+         "text": "Risk Assessment",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "18.2pt (24.32px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > p",
+         "text": "A scored risk register and a prioritized",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > .go",
+         "text": "Physical · Personnel · Operational",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > .k",
+         "text": "03",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > h2",
+         "text": "Training &amp; Capability",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "18.2pt (24.32px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > p",
+         "text": "Build training your people can run to a ",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > .go",
+         "text": "Curriculum · Instructors · Assessment",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > .k",
+         "text": "04",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > h2",
+         "text": "Program &amp; Operations Advisory",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "18.2pt (24.32px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > p",
+         "text": "Senior planning and execution support, w",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > .go",
+         "text": "Fractional lead · Planning · Exercises",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".price-line",
+         "text": "Fixed fees, agreed in writing. On-site, ",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".price-line > b",
+         "text": "Fixed fees, agreed in writing.",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(1)",
+         "text": "U.S. Army veteran 21+ years service",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(1) > b",
+         "text": "U.S. Army veteran",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(2)",
+         "text": "CBCP DRI International",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(2) > b",
+         "text": "CBCP",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(3)",
+         "text": "CRMP DRI International",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(3) > b",
+         "text": "CRMP",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(4)",
+         "text": "PMP PMI",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(4) > b",
+         "text": "PMP",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(5)",
+         "text": "Veteran-owned Colorado Springs based",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(5) > b",
+         "text": "Veteran-owned",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(6)",
+         "text": "Nationwide on-site and remote",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(6) > b",
+         "text": "Nationwide",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "figcaption",
+         "text": "Marcus LolofieFounder &amp; Principal Co",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "8.6pt (11.5px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "figcaption > b",
+         "text": "Marcus Lolofie",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "count": 37,
+       "nodes": [
+        {
+         "target": ".motto-line",
+         "text": "Prepare. Adapt. Overcome.",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".lead-sb",
+         "text": "No plan yet? We'll build your first one.",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": ".plain",
+         "text": "Keep your organization running when some",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.8pt (17px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".ctas > .btn-brass[target=\"_blank\"][rel=\"noopener\"]",
+         "text": "Book a 30-minute discovery call",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "13.5pt (18px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".btn-ghost",
+         "text": "Why Cross Dagger",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "13.5pt (18px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > .k",
+         "text": "01",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > h2",
+         "text": "Business Continuity",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > p",
+         "text": "Know what would stop you and how long yo",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a:nth-child(1) > .go",
+         "text": "Impact analysis · Continuity plans · Tab",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > .k",
+         "text": "02",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > h2",
+         "text": "Risk Assessment",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > p",
+         "text": "A scored risk register and a prioritized",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"risk-assessment.html\"] > .go",
+         "text": "Physical · Personnel · Operational",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > .k",
+         "text": "03",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > h2",
+         "text": "Training &amp; Capability",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > p",
+         "text": "Build training your people can run to a ",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href=\"training-program-design.html\"] > .go",
+         "text": "Curriculum · Instructors · Assessment",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > .k",
+         "text": "04",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.0pt (12px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > h2",
+         "text": "Program &amp; Operations Advisory",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > p",
+         "text": "Senior planning and execution support, w",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "12.0pt (16px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "a[href$=\"program-advisory.html\"] > .go",
+         "text": "Fractional lead · Planning · Exercises",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".price-line",
+         "text": "Fixed fees, agreed in writing. On-site, ",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".price-line > b",
+         "text": "Fixed fees, agreed in writing.",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(1)",
+         "text": "U.S. Army veteran 21+ years service",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(1) > b",
+         "text": "U.S. Army veteran",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(2)",
+         "text": "CBCP DRI International",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(2) > b",
+         "text": "CBCP",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(3)",
+         "text": "CRMP DRI International",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(3) > b",
+         "text": "CRMP",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(4)",
+         "text": "PMP PMI",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(4) > b",
+         "text": "PMP",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(5)",
+         "text": "Veteran-owned Colorado Springs based",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(5) > b",
+         "text": "Veteran-owned",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": ".creds > ul > li:nth-child(6)",
+         "text": "Nationwide on-site and remote",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "ul > li:nth-child(6) > b",
+         "text": "Nationwide",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "figcaption",
+         "text": "Marcus LolofieFounder &amp; Principal Co",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "8.6pt (11.5px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+         }
+        },
+        {
+         "target": "figcaption > b",
+         "text": "Marcus Lolofie",
+         "why": "Element's background color could not be determined due to a pseudo element",
+         "data": {
+          "fontSize": "16.5pt (22px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "privacy.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "IBM Plex Sans 600",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Privacy | Cross Dagger Solutions",
+   "headings": [
+    "H1: Privacy notice",
+    "H2: What we collect",
+    "H2: How we use it",
+    "H2: Services involved",
+    "H2: Sensitive information",
+    "H2: Keeping and deleting information",
+    "H2: Changes"
+   ],
+   "tabStops": 15,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "program-advisory.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Fractional Program & Operations Advisory | Cross Dagger",
+   "headings": [
+    "H1: Fractional program and operations advisory",
+    "H2: The problem it solves",
+    "H2: What we do",
+    "H2: What you can expect",
+    "H3: Fixed scope, in writing",
+    "H3: One sponsor, clear decisions",
+    "H3: Track record",
+    "H3: Good fit if",
+    "H2: Who does the work",
+    "H2: Start with a 30-minute discovery call."
+   ],
+   "tabStops": 17,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "risk-assessment.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Risk Assessment Services | Cross Dagger Solutions",
+   "headings": [
+    "H1: Risk assessment and mitigation planning",
+    "H2: The problem it solves",
+    "H2: How it works",
+    "H2: What you could receive",
+    "H3: Deliverables",
+    "H3: Where this experience comes from",
+    "H3: Good fit if",
+    "H3: What it is not",
+    "H2: Who does the work",
+    "H2: Start with a 30-minute discovery call."
+   ],
+   "tabStops": 17,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "tabletop-exercise.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Tabletop Exercise Facilitation | Cross Dagger Solutions",
+   "headings": [
+    "H1: Tabletop exercise and after-action report",
+    "H2: The problem it solves",
+    "H2: How it works",
+    "H2: What you could receive",
+    "H3: Before the session",
+    "H3: After the session",
+    "H3: Good fit if",
+    "H3: What it is not",
+    "H2: Who runs it",
+    "H2: Find out what your plan is missing."
+   ],
+   "tabStops": 17,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "terms.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "IBM Plex Sans 600",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Website Terms | Cross Dagger Solutions",
+   "headings": [
+    "H1: Website Terms"
+   ],
+   "tabStops": 16,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  },
+  "training-program-design.html": {
+   "offsite": [],
+   "requests": 8,
+   "cookies": [],
+   "storage": {
+    "local": 0,
+    "session": 0,
+    "cookie": ""
+   },
+   "csp": [],
+   "errors": [],
+   "fonts": [
+    "Barlow Condensed 600",
+    "Barlow Condensed 700",
+    "IBM Plex Mono 500",
+    "IBM Plex Sans 400",
+    "Saira Stencil One 400"
+   ],
+   "lang": "en",
+   "title": "Training Program Design | Cross Dagger Solutions",
+   "headings": [
+    "H1: Training program design and instructor development",
+    "H2: The problem it solves",
+    "H2: What we do",
+    "H2: Track record",
+    "H3: Scale",
+    "H3: Recent work (2026, via subcontract)",
+    "H3: Good fit if",
+    "H3: How engagements are set up",
+    "H2: Who does the work",
+    "H2: Start with a 30-minute discovery call."
+   ],
+   "tabStops": 17,
+   "focusProblems": [],
+   "axe": {
+    "desktop": {
+     "violations": [],
+     "incomplete": []
+    },
+    "mobile": {
+     "violations": [],
+     "incomplete": []
+    }
+   }
+  }
+ }
+}

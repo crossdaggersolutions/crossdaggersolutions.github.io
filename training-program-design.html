@@ -317,6 +317,11 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
   .bio-top{grid-template-columns:1fr}
   .headshot{width:160px;height:200px}
 }
+/* Accessibility (WCAG 2.1 AA): brass text on light backgrounds uses a darker brass for contrast */
+:root{--brass-ink:#86601C}
+.thesis h1 span,.statement em,.pillar:nth-child(2) .word,.svc .cred,.steps li.decide::before,.tt-steps li::before,section:not(.command) .para .num{color:var(--brass-ink)}
+a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
+.nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible,.hero a:focus-visible,.page-head a:focus-visible,.why a:focus-visible,.command a:focus-visible,.start a:focus-visible,.handling a:focus-visible,footer a:focus-visible{outline-color:var(--brass)}
 </style>
 <style>
 .page-head{background:var(--ink);color:var(--on-dark);padding:72px 0 40px;border-bottom:1px solid #2F333A}
@@ -472,8 +477,8 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
   <div class="wrap">
     <img src="logo-white.png" alt="Cross Dagger Solutions" width="81" height="38">
     <span class="motto">Prepare. Adapt. Overcome.</span>
-    <span>© 2026 Cross Dagger Solutions L.L.C. · Veteran-owned · Based in Colorado Springs · Serving clients nationwide</span>
-    <span class="flinks"><a href="business-continuity-planning.html">Continuity planning</a> · <a href="risk-assessment.html">Risk assessment</a> · <a href="tabletop-exercise.html">Tabletop exercises</a> · <a href="training-program-design.html">Training design</a> · <a href="program-advisory.html">Program advisory</a> · <a href="about.html">Our story</a> · <a href="privacy.html">Privacy</a></span>
+    <span>© 2026 Cross Dagger Solutions L.L.C. · veteran-owned · Based in Colorado Springs · Serving clients nationwide</span>
+    <span class="flinks"><a href="business-continuity-planning.html">Continuity planning</a> · <a href="risk-assessment.html">Risk assessment</a> · <a href="tabletop-exercise.html">Tabletop exercises</a> · <a href="training-program-design.html">Training design</a> · <a href="program-advisory.html">Program advisory</a> · <a href="about.html">Our story</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
   </div>
 </footer>
 
