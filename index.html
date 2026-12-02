@@ -24,342 +24,239 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{
-  /* Layout idea: a five-paragraph operations order. Dark "briefing" bands for Situation and Command & Signal, concrete-light paper for the work in between. One brass accent. */
-  --ink:#16181C;          /* near-black charcoal, matches stencil ink */
-  --steel:#2A2E35;        /* raised dark surfaces */
-  --concrete:#E7E7E4;     /* page paper, cool concrete grey */
-  --slab:#F4F4F2;         /* cards on concrete */
-  --brass:#C08A2D;        /* single accent */
-  --navy:#1F3A6E;         /* secondary, used sparingly for links */
-  --muted:#5D636C;
+  /* Charcoal and gold, contour-line motif. Two type families: IBM Plex Sans for reading, Barlow Condensed for short headings. */
+  --ink:#16181C;
+  --steel:#2A2E35;
+  --concrete:#E7E7E4;
+  --slab:#F4F4F2;
+  --brass:#C08A2D;        /* gold accent on dark backgrounds */
+  --brass-ink:#86601C;    /* gold for text and outlines on light backgrounds (contrast 4.5:1 or better) */
+  --brass-hero:#C99536;   /* gold for small text over the contour texture */
+  --navy:#1F3A6E;
+  --muted:#4F555E;
   --line:#CFCFCA;
   --on-dark:#ECEDEF;
-  --on-dark-muted:#A9AEB6;
-  --f-stencil:"Saira Stencil One","Arial Black",Impact,sans-serif;
+  --on-dark-muted:#B4B8BF;
   --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",Arial,Helvetica,sans-serif;
-  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
-  --wrap:1160px;
+  --f-brand:"Saira Stencil One","Arial Black",Impact,sans-serif;
+  --wrap:1120px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.65}
 img{max-width:100%;display:block}
-a{color:var(--navy)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+a{color:var(--navy);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brass-ink);outline-offset:3px}
+.nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible,.hero a:focus-visible,.dark a:focus-visible,footer a:focus-visible{outline-color:var(--brass)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--brass);color:var(--ink);padding:10px 14px;font-weight:600;text-decoration:none;border-radius:2px}
+.skip:focus{top:12px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3{text-wrap:balance;margin:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-family:var(--f-head);font-weight:700;letter-spacing:.005em;line-height:1.1}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:24px}
+h4{font-size:19px;font-family:var(--f-body);font-weight:600;line-height:1.35}
 p{margin:0}
+section{padding:80px 0}
+.eyebrow{font-family:var(--f-body);font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--brass-ink);margin-bottom:10px}
+.dark .eyebrow,.hero .eyebrow{color:var(--brass)}
+.intro{margin-top:14px;max-width:66ch;color:#2E3238}
+.lead{font-size:20px;max-width:62ch;color:#2E3238}
 
-/* Nav */
-.nav{position:sticky;top:0;z-index:30;background:rgba(22,24,28,.97);border-bottom:1px solid transparent;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);transition:background .25s,border-color .25s,box-shadow .25s}
-.nav.scrolled{background:rgba(17,19,23,.94);border-bottom-color:#2F333A;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;transition:height .25s}
-.nav.scrolled .wrap{height:60px}
-.nav img{height:44px;width:auto;transition:height .25s}
-.nav.scrolled img{height:36px}
-.nav ul a{position:relative;padding:6px 0}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .2s}
-.nav ul a:hover::after,.nav ul a[aria-current="true"]::after{transform:scaleX(1)}
-.nav ul a[aria-current="true"]{color:var(--on-dark)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-family:var(--f-body);font-weight:600;font-size:17px;text-decoration:none;padding:12px 22px;border-radius:2px;transition:background .15s,color .15s,border-color .15s}
+.btn-brass{background:var(--brass);color:var(--ink)}
+.btn-brass:hover{background:#D49C3A}
+.btn-ghost{border:1.5px solid #6A707A;color:var(--on-dark)}
+.btn-ghost:hover{border-color:var(--on-dark)}
+.btn-outline{border:1.5px solid var(--brass);color:var(--brass)}
+.btn-outline:hover{background:var(--brass);color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--steel)}
+.text-link{font-weight:600;color:var(--navy);text-decoration-color:var(--brass-ink);text-decoration-thickness:2px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:30;background:rgba(22,24,28,.97);border-bottom:1px solid #2F333A}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.nav img{height:40px;width:auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--on-dark-muted);text-decoration:none;font-weight:500;font-size:16px;padding:6px 0}
+.nav ul a:hover,.nav ul a[aria-current="true"]{color:#fff;box-shadow:inset 0 -2px 0 var(--brass)}
 .nav-right{display:flex;align-items:center;gap:12px}
+.nav .btn{min-height:42px;padding:8px 16px;font-size:16px}
 .menu-btn{display:none;width:44px;height:44px;border:1.5px solid #4A505A;background:transparent;border-radius:2px;cursor:pointer;align-items:center;justify-content:center}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--on-dark);position:relative;transition:transform .2s,background .2s}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--on-dark);position:relative}
 .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
 .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
 .menu-btn[aria-expanded="true"] span{background:transparent}
 .menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 .mobile-menu{display:none}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-.nav ul a{color:var(--on-dark-muted);text-decoration:none;font-family:var(--f-head);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
-.nav ul a:hover{color:var(--on-dark)}
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 20px;border-radius:2px;transition:background .15s,color .15s,border-color .15s}
-.btn-brass{background:var(--brass);color:var(--ink);box-shadow:0 6px 18px rgba(192,138,45,.25)}
-.btn-brass:hover{background:#D49C3A;transform:translateY(-1px);box-shadow:0 10px 24px rgba(192,138,45,.32)}
-.btn-outline{border:1.5px solid var(--brass);color:var(--brass)}
-.btn-outline:hover{background:var(--brass);color:var(--ink)}
-.btn-ghost{border:1.5px solid #5A606A;color:var(--on-dark)}
-.btn-ghost:hover{border-color:var(--on-dark)}
-.nav .btn{padding:9px 16px;font-size:16px}
 
-/* Hero */
-.hero{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero::before{content:"";position:absolute;inset:-6% -6%;background:url("topo.svg") center/cover no-repeat;opacity:.22;animation:drift 60s ease-in-out infinite alternate;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(22,24,28,0) 0%,rgba(22,24,28,.55) 60%,rgba(22,24,28,.95) 100%);pointer-events:none}
-.hero>*{position:relative;z-index:1}
-.hero .glow{position:absolute;inset:0;z-index:0;background:url("topo.svg") center/cover no-repeat;opacity:0;transition:opacity .4s;pointer-events:none;
-  -webkit-mask-image:radial-gradient(circle 300px at var(--mx,50%) var(--my,40%),#000 0%,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(circle 300px at var(--mx,50%) var(--my,40%),#000 0%,rgba(0,0,0,.35) 45%,transparent 100%)}
-.hero.lit .glow{opacity:.9}
-@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2.5%,-1.5%,0) scale(1.04)}}
-.monument{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:calc(100svh - 72px - 112px);padding-top:48px;padding-bottom:40px}
-.monument>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.monument>:nth-child(2){animation-delay:.15s}.monument>:nth-child(3){animation-delay:.28s}.monument>:nth-child(4){animation-delay:.34s}.monument>:nth-child(5){animation-delay:.45s}.monument>:nth-child(6){animation-delay:.9s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.scroll-cue{position:relative;display:block;margin-top:48px;width:26px;height:40px;border:1.5px solid #5A606A;border-radius:14px;opacity:.8}
-.scroll-cue::before{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--brass);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.no-js .reveal{opacity:1;transform:none}
-.mark{width:min(100%,240px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
-.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(100%,1180px);margin-top:28px;text-align:left}
-.offer a{display:flex;flex-direction:column}
-.offer .go{margin-top:auto!important;padding-top:14px}
-.lead-sb{margin-top:16px;font-family:var(--f-head);font-weight:700;font-size:clamp(22px,2.4vw,30px);letter-spacing:.04em;text-transform:uppercase;color:#fff}
-.price-line{margin-top:18px;max-width:72ch;font-size:15px;color:var(--on-dark-muted)}
-.price-line b{color:var(--on-dark)}
-.monument .ctas{margin-top:22px}
-.offer a{display:block;text-decoration:none;color:var(--on-dark);background:rgba(42,46,53,.72);border:1px solid #3A3F47;border-top:3px solid var(--brass);padding:22px 22px 20px;transition:transform .15s,border-color .15s,background .15s}
-.offer a:hover{transform:translateY(-3px);border-color:var(--brass);background:rgba(42,46,53,.92)}
-.offer .k{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.offer h2{font-family:var(--f-head);font-weight:700;font-size:clamp(22px,1.9vw,27px);line-height:1.05;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:8px 0 10px}
-.offer p{font-size:16px;line-height:1.45;color:#D5D8DD;margin:0}
-.offer .go{display:inline-block;font-family:var(--f-head);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
-@media (max-width:1100px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.offer{grid-template-columns:1fr}.mark{width:min(100%,200px)}}
-.motto-line{display:flex;align-items:center;gap:18px;margin-top:22px;font-family:var(--f-head);font-weight:600;font-size:clamp(16px,2.2vw,22px);letter-spacing:.42em;text-transform:uppercase;color:var(--brass)}
-.motto-line span{display:block;width:clamp(40px,8vw,110px);border-top:1.5px solid var(--brass);opacity:.8}
-.plain{margin-top:14px;max-width:70ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--on-dark)}
-.lines{margin-top:12px;font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.monument .ctas{justify-content:center;margin-top:30px}
-.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.thesis{background:var(--concrete);padding:72px 0 56px}
-.thesis h1{font-family:var(--f-stencil);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:.01em;max-width:16ch}
-.thesis h1 span{color:var(--brass)}
-.thesis .lede{margin-top:22px;font-size:19px;max-width:62ch;color:#2E3238}
-.thesis .founder{margin-top:14px;font-size:15px;color:var(--muted);max-width:66ch}
-.thesis .founder b{color:var(--ink)}
-.why{background:var(--ink);color:var(--on-dark)}
-.why-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
-.why h2{color:var(--on-dark);margin-top:10px}
-.saying{font-family:var(--f-stencil);font-size:clamp(34px,4vw,52px);line-height:1.05;color:var(--brass);margin-top:28px}
-.portrait{position:relative;margin:40px 0 0;max-width:340px}
-.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.9) contrast(1.03)}
-.portrait::after{content:"";position:absolute;inset:0 0 auto 0;aspect-ratio:4/5;background:linear-gradient(180deg,rgba(22,24,28,0) 55%,rgba(22,24,28,.75) 100%);pointer-events:none}
-.portrait .corners{position:absolute;inset:-12px;aspect-ratio:auto;pointer-events:none;z-index:1;
-  background:linear-gradient(var(--brass),var(--brass)) top left/28px 2px,linear-gradient(var(--brass),var(--brass)) top left/2px 28px,
-  linear-gradient(var(--brass),var(--brass)) top right/28px 2px,linear-gradient(var(--brass),var(--brass)) top right/2px 28px,
-  linear-gradient(var(--brass),var(--brass)) bottom left/28px 2px,linear-gradient(var(--brass),var(--brass)) bottom left/2px 28px,
-  linear-gradient(var(--brass),var(--brass)) bottom right/28px 2px,linear-gradient(var(--brass),var(--brass)) bottom right/2px 28px;background-repeat:no-repeat}
-.portrait figcaption{position:absolute;left:18px;bottom:16px;z-index:2;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted)}
-.portrait figcaption b{display:block;font-family:var(--f-head);font-weight:700;font-size:22px;letter-spacing:.05em;color:#fff;margin-bottom:2px}
-.why-body p{color:#D5D8DD;font-size:18px;line-height:1.7;max-width:62ch;margin-bottom:18px}
-.why-body em{color:#fff}
-.mark-note{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;border-top:1px solid #343840;border-bottom:1px solid #343840;padding:18px 0;margin:6px 0 22px;max-width:62ch}
-.mark-note img{width:64px;opacity:.9}
-.mark-note p{margin:0!important;font-size:16px!important;color:#D5D8DD}
-.mark-note b{font-family:var(--f-head);font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-right:4px}
-.sig{font-family:var(--f-head);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.05em;color:#fff!important;margin-top:8px}
-.sig span{display:block;font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--on-dark-muted);margin-top:4px}
-.pillars{background:var(--slab);padding:64px 0;border-bottom:1px solid var(--line)}
-.pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.pillar{border-top:3px solid var(--ink);padding-top:18px}
-.word{font-family:var(--f-stencil)!important;font-weight:400;font-size:clamp(38px,4.4vw,56px)!important;text-transform:uppercase;line-height:1;color:var(--ink)}
-.pillar:nth-child(2) .word{color:var(--brass)}
-.pillar p{margin-top:14px;color:#3C4149}
-.creds{border-top:1px solid #2F333A;background:#111317}
-.creds ul{list-style:none;margin:0;padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 34px;max-width:var(--wrap);margin:0 auto}
-.creds li{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-muted)}
-.creds li b{color:var(--on-dark);font-weight:500}
+/* Opening section */
+.hero{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("topo.svg") center/cover no-repeat;opacity:.16;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,24,28,.96) 0%,rgba(22,24,28,.82) 55%,rgba(22,24,28,.55) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(44px,6vw,74px);line-height:1;color:#fff;max-width:14ch}
+.hero h1 span{color:var(--brass)}
+.hero .support{margin-top:22px;font-size:20px;line-height:1.6;color:#DADDE2;max-width:56ch}
+.hero .first{margin-top:16px;font-size:17px;font-weight:600;color:var(--brass-hero)}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:30px}
+.hero .reassure{width:100%;font-size:15px;color:var(--on-dark-muted)}
+.hero .mark{width:100%;max-width:300px;height:auto;justify-self:end;opacity:.92}
+.creds{position:relative;z-index:1;background:#111317;border-top:1px solid #2F333A}
+.creds ul{list-style:none;margin:0 auto;padding:16px 24px;max-width:var(--wrap);display:flex;flex-wrap:wrap;gap:8px 30px}
+.creds li{font-size:15px;color:var(--on-dark-muted)}
+.creds li b{color:var(--on-dark);font-weight:600}
 
-/* OPORD paragraph sections */
-section{padding:88px 0}
-.para{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.para .num{font-family:var(--f-stencil);font-size:44px;line-height:1;color:var(--brass)}
-.para .tag{font-family:var(--f-mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-h2{font-family:var(--f-head);font-weight:700;font-size:clamp(34px,4.4vw,52px);line-height:1.04;text-transform:uppercase;letter-spacing:.01em;max-width:22ch}
-.intro{margin-top:16px;max-width:64ch;color:#3C4149;font-size:18px}
-h3{font-family:var(--f-head);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+/* Ways to start */
+.start{background:var(--slab)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.offer{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brass-ink);padding:26px 24px;display:flex;flex-direction:column}
+.offer h3{font-size:26px;margin-bottom:14px}
+.offer dl{margin:0 0 18px;display:grid;gap:12px}
+.offer dt{font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--brass-ink)}
+.offer dd{margin:2px 0 0;font-size:16.5px;color:#3C4149}
+.offer .next{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:16.5px}
 
-/* 1 Situation */
-.situation{background:var(--slab)}
-.questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
-.q{border-top:3px solid var(--ink);padding-top:20px}
-.q .k{font-family:var(--f-mono);font-size:13px;color:var(--muted);letter-spacing:.1em}
-.q h3{margin:8px 0 10px}
-.q p{color:#3C4149}
+/* Services */
+.sub-h{margin-top:56px;font-size:clamp(26px,3vw,34px)}
+.contact-list{margin-top:24px}
+.book p a{color:#fff;text-decoration-color:var(--brass)}
+.questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.q{border-top:3px solid var(--ink);padding-top:16px}
+.q h3{font-size:24px;margin-bottom:8px}
+.q p{font-size:16.5px;color:#3C4149}
+.answer{margin-top:30px;font-size:20px;max-width:64ch}
+.answer em{font-style:normal;font-weight:600;color:var(--brass-ink)}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.svc{background:var(--slab);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.svc .cred{font-size:14px;font-weight:600;color:var(--brass-ink)}
+.svc p{font-size:16.5px;color:#3C4149}
+.svc .text-link{margin-top:auto;align-self:flex-start}
+.serve{margin-top:44px;background:var(--slab);border:1px solid var(--line);padding:24px 26px}
+.serve ul{margin:10px 0 0;padding-left:20px;columns:2;column-gap:40px}
+.serve li{margin:0 0 8px;break-inside:avoid;font-size:16.5px}
+.serve li::marker{color:var(--brass-ink)}
 
-/* 2 Mission */
-.mission{background:var(--concrete)}
-.mission-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:start}
-.statement{font-family:var(--f-head);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin-top:6px}
-.statement em{font-style:normal;color:var(--brass)}
-.serve{background:var(--slab);border:1px solid var(--line);padding:26px 28px}
-.serve .tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.serve ul{margin:12px 0 0;padding-left:18px}
-.serve li{margin:7px 0}
-.serve li::marker{color:var(--brass)}
+/* Proof */
+.proof{background:var(--slab)}
+.proof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);padding:24px 26px}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin:6px 0;font-size:16.5px}
+.card li::marker{color:var(--brass-ink)}
+.card .note{margin-top:12px;font-size:15px;color:var(--muted)}
 
-/* 3 Execution */
-.execution{background:var(--slab)}
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
-.svc{background:#fff;border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
-.svc .cred{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
-.svc p{color:#3C4149}
-.svc dl{margin:0;border-top:1px solid var(--line);padding-top:14px}
-.svc dt{font-family:var(--f-head);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:16px;color:var(--ink);margin-top:10px}
-.svc dt:first-child{margin-top:0}
-.svc dd{margin:2px 0 0;font-size:15px;color:#4A4F57}
-.start{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch;background:var(--ink);color:var(--on-dark);padding:26px 28px}
-.start .label{font-family:var(--f-head);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em;color:var(--brass);align-self:center;max-width:9ch;line-height:1.05}
-.start h4{margin:0 0 4px;font-family:var(--f-head);font-size:20px;text-transform:uppercase;letter-spacing:.03em}
-.start p{font-size:15px;color:var(--on-dark-muted)}
-.approach{margin-top:72px}
-.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s}
-.steps li{position:relative;padding:0 16px 0 0}
-.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--f-stencil);font-size:34px;color:var(--ink);display:block;line-height:1}
-.steps li::after{content:"";position:absolute;left:58px;right:12px;top:17px;border-top:2px dashed #A6A8A6}
-.steps li:last-child::after{display:none}
-.steps li.decide::before{color:var(--brass)}
-.steps b{display:block;font-family:var(--f-head);font-size:19px;text-transform:uppercase;letter-spacing:.03em;margin:12px 0 4px}
-.steps span{font-size:15px;color:#4A4F57;display:block}
-.docs{margin-top:34px;font-size:15px;color:#4A4F57;border-top:1px solid var(--line);padding-top:16px}
-.docs b{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:8px}
-
-/* 4 Sustainment */
-.sustain{background:var(--concrete)}
-.sus-grid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:44px}
-.panel{background:var(--slab);border:1px solid var(--line);padding:30px}
-.panel h3{margin-bottom:12px}
-.commit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 30px;margin-top:6px}
-.commit h4{margin:0 0 4px;font-family:var(--f-head);font-size:19px;text-transform:uppercase;letter-spacing:.03em}
-.commit p{font-size:15px;color:#4A4F57}
-.opts{display:grid;gap:10px}
-.opt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border:1px solid #363B43;padding:14px}
-.opt .l{font-family:var(--f-stencil);font-size:30px;color:var(--brass);line-height:1}
-.opt b{font-family:var(--f-head);font-size:19px;text-transform:uppercase;letter-spacing:.03em;display:block}
-.opt span{font-size:14.5px;color:var(--on-dark-muted)}
-.never{margin-top:18px;font-size:14.5px;color:#D5D8DD}
-.never b{color:var(--brass);font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
-.never ul{margin:0;padding-left:18px}
-.never li{margin:4px 0}
-.handling{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
-.handling h3{color:var(--on-dark)}
-.handling ul{margin:4px 0 0;padding-left:20px;columns:2;column-gap:44px}
-.handling li{margin:0 0 10px;break-inside:avoid;color:#D5D8DD;font-size:15.5px}
+/* Process */
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;counter-reset:s}
+.steps li{border-top:3px solid var(--ink);padding-top:12px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font-family:var(--f-head);font-weight:700;font-size:26px;color:var(--brass-ink);line-height:1;margin-bottom:6px}
+.steps b{display:block;font-weight:600}
+.steps span{font-size:16.5px;color:#3C4149}
+.docs{margin-top:24px;font-size:16px;color:#3C4149}
+.terms-line{margin-top:10px;font-size:16px;color:#3C4149}
+.expect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.expect p{font-size:16.5px;color:#3C4149;margin-top:4px}
+.handling{margin-top:32px;background:var(--ink);color:var(--on-dark);padding:26px 28px}
+.handling h3{color:#fff}
+.handling ul{margin:10px 0 0;padding-left:20px;columns:2;column-gap:40px}
+.handling li{margin:0 0 8px;break-inside:avoid;font-size:16px;color:#D5D8DD}
 .handling li::marker{color:var(--brass)}
-.retainer{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center;border-top:3px solid var(--ink);padding-top:20px}
-.retainer p{max-width:70ch;color:#3C4149}
+.retainer{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;align-items:center;border-top:3px solid var(--ink);padding-top:20px}
+.retainer p{max-width:70ch;font-size:16.5px;color:#3C4149}
 
-/* 5 Command & Signal */
-.command{background:var(--ink);color:var(--on-dark)}
-.command .para .tag{color:var(--on-dark-muted)}
-.command h2{color:var(--on-dark)}
-.cmd-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;margin-top:40px}
-.bio-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
-.headshot{width:200px;height:250px;object-fit:cover;border:1px solid #3A3F47}
-.bio .canon{font-size:20px;line-height:1.5;color:#fff}
-.bio .name{font-family:var(--f-head);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.04em;color:var(--brass);margin-bottom:8px}
-.cred-badges{display:flex;gap:16px;margin:24px 0 4px}
+/* Founder */
+.founder{background:var(--ink);color:var(--on-dark)}
+.founder h2{color:#fff}
+.founder-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+.headshot{width:220px;height:275px;object-fit:cover;border:1px solid #3A3F47}
+.founder .bio p{color:#D5D8DD;max-width:64ch;margin-bottom:14px}
+.founder .bio .name{font-family:var(--f-head);font-weight:700;font-size:24px;color:var(--brass);margin-bottom:6px}
+.founder .more a{color:#fff;font-weight:600;text-decoration-color:var(--brass)}
+.cred-badges{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 10px}
 .cred-badges a{display:block;border-radius:50%}
-.cred-badges a:hover img{transform:translateY(-2px)}
-.cred-badges img{transition:transform .15s;width:76px;height:76px;background:#fff;border-radius:50%}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.badge{border:1px solid #4A505A;padding:8px 12px;font-size:13.5px;color:#D5D8DD}
-.badge b{font-family:var(--f-stencil);font-weight:400;font-size:20px;color:#fff;margin-right:6px;letter-spacing:.03em}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:28px;border-top:1px solid #343840;padding-top:24px}
-.stat b{font-family:var(--f-stencil);font-weight:400;font-size:44px;line-height:1;color:var(--brass);font-variant-numeric:tabular-nums}
-.stat span{display:block;font-size:14.5px;color:var(--on-dark-muted);margin-top:6px;max-width:30ch}
-.note{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:#8B9099;margin-top:14px}
-.recent{margin-top:28px}
-.recent h3,.recent h4{margin:0 0 8px;font-family:var(--f-head);font-size:19px;line-height:1.6;text-transform:uppercase;letter-spacing:.04em}
-.recent ul{margin:0;padding-left:18px;color:#D5D8DD;font-size:15px}
-.recent li{margin:5px 0}
-.recent li::marker{color:var(--brass)}
-.contact{background:var(--steel);padding:32px;border:1px solid #3A3F47;align-self:start}
-.contact h3{color:#fff;margin-bottom:10px}
-.contact p{color:#D5D8DD;font-size:15.5px}
-.contact dl{margin:22px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px}
-.contact dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted);padding-top:3px}
-.contact dd{margin:0;font-size:16px;word-break:break-word}
-.contact dd a{color:#fff;text-decoration-color:var(--brass);text-underline-offset:3px}
-.contact .secure{font-size:13.5px;color:var(--on-dark-muted);margin:-8px 0 18px}
-.contact .btn{width:100%;justify-content:center}
-.alt-contact{margin-top:12px;font-size:14px;color:var(--on-dark-muted)}
-.alt-contact a{color:#fff;text-decoration-color:var(--brass);text-underline-offset:3px}
-.more a{font-family:var(--f-head);font-weight:700;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--brass);text-decoration:none;border-bottom:1.5px solid var(--brass);padding-bottom:2px}
-.more a:hover{color:#fff;border-color:#fff}
-.start-link{color:var(--brass);font-weight:600;white-space:nowrap}
-.thesis h1 .kicker{display:block;font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;line-height:1.4}
-.svc dt a{color:inherit;text-decoration-color:var(--brass);text-underline-offset:3px}
-.svc .svc-link{margin-top:auto;font-family:var(--f-head);font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--brass);align-self:flex-start;padding-bottom:2px}
-.svc .svc-link:hover{color:var(--ink)}
-.flinks a{color:#8B9099;text-decoration:none}.flinks a:hover{color:#fff}
-.partners{margin-top:20px;font-size:14px;color:var(--on-dark-muted);border-top:1px solid #3A3F47;padding-top:16px}
+.cred-badges img{width:76px;height:76px;background:#fff;border-radius:50%}
+.cred-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 12px}
+.cred-list li{border:1px solid #4A505A;padding:6px 10px;font-size:15px;color:#D5D8DD}
+.cred-list b{color:#fff;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:26px;border-top:1px solid #343840;padding-top:20px}
+.stat b{display:block;font-family:var(--f-head);font-weight:700;font-size:36px;line-height:1;color:var(--brass)}
+.stat span{display:block;font-size:15.5px;color:var(--on-dark-muted);margin-top:4px;max-width:34ch}
+.founder .note{margin-top:12px;font-size:14px;color:#9BA0A8}
 
-footer{background:#0E1013;color:#8B9099;font-size:13.5px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;padding-bottom:26px}
+/* Final booking */
+.contact{background:var(--concrete)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start;margin-top:24px}
+.contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.contact dt{font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
+.contact dd{margin:0;word-break:break-word}
+.book{background:var(--ink);color:var(--on-dark);padding:28px}
+.book h3{color:#fff;margin-bottom:8px}
+.book p{color:#D5D8DD;font-size:16.5px}
+.book .btn{width:100%;margin-top:18px}
+.book .reassure{margin-top:10px;font-size:15px;color:var(--on-dark-muted);text-align:center}
+.book .secure{margin-top:16px;font-size:15px;color:var(--on-dark-muted)}
+.partners{margin-top:24px;font-size:16px;color:#3C4149;border-top:1px solid var(--line);padding-top:16px}
+
+footer{background:#0E1013;color:#9BA0A8;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding-top:26px;padding-bottom:26px}
 footer img{height:38px;width:auto;opacity:.85}
-footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;letter-spacing:.04em}
+footer .motto{font-family:var(--f-brand);color:var(--brass);font-size:16px;letter-spacing:.03em}
+.flinks a{color:#B4B8BF;text-decoration:none}.flinks a:hover{color:#fff;text-decoration:underline}
 
-/* Responsive */
+/* Tablet and phone */
 @media (max-width:980px){
   .nav ul{display:none}
   .menu-btn{display:inline-flex}
   .nav-right .btn{display:none}
-  .nav.scrolled .wrap{height:72px}.nav.scrolled img{height:44px}
-  .mobile-menu{display:block;position:fixed;inset:72px 0 auto 0;z-index:29;background:rgba(17,19,23,.98);border-bottom:1px solid #2F333A;padding:8px 24px 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
-  .mobile-menu.open{opacity:1;transform:none;visibility:visible}
-  .mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid #2A2E35;color:var(--on-dark);text-decoration:none;font-family:var(--f-head);font-weight:600;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
-  .mobile-menu .btn{display:flex;margin-top:18px;width:100%;justify-content:center;border:0;color:var(--ink)}
-  .why-grid{grid-template-columns:1fr;gap:20px}
-  .bio-top{grid-template-columns:140px minmax(0,1fr);gap:18px}
-  .headshot{width:140px;height:175px}
-  .portrait{max-width:280px;margin-top:28px}
-  .pillar-grid{grid-template-columns:1fr;gap:28px}
-  .questions,.services{grid-template-columns:1fr}
-  .mission-grid,.sus-grid,.cmd-grid{grid-template-columns:1fr;gap:28px}
-  .start{grid-template-columns:1fr}
-  .commit{grid-template-columns:1fr}
-  .handling ul{columns:1}
-  .start .label{max-width:none}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0}
-  .steps li::after{display:none}
+  .mobile-menu{display:block;position:fixed;inset:68px 0 auto 0;z-index:29;background:rgba(17,19,23,.98);border-bottom:1px solid #2F333A;padding:8px 24px 20px;visibility:hidden;opacity:0;transition:opacity .15s}
+  .mobile-menu.open{visibility:visible;opacity:1}
+  .mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid #2A2E35;color:var(--on-dark);text-decoration:none;font-size:18px;font-weight:500}
+  .mobile-menu .btn{display:flex;margin-top:16px;border:0;color:var(--ink)}
+  .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:48px;padding-bottom:44px}
+  .hero .mark{display:none}
+  .offers,.questions,.expect{grid-template-columns:1fr;gap:16px}
+  .services,.proof-grid,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .serve ul,.handling ul{columns:1}
 }
 @media (max-width:560px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  section{padding:64px 0}
-  .nav img{height:36px}
-  .nav .btn{font-size:14px;padding:8px 12px}
-  .monument{padding-top:40px;min-height:auto;padding-bottom:88px}
-  .scroll-cue{display:none}
-  .motto-line{letter-spacing:.24em;gap:10px}
-  .motto-line span{display:none}
-  .commit{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  section{padding:52px 0}
+  .hero h1{font-size:42px}
+  .hero .support{font-size:18px}
+  .hero .ctas .btn{width:100%}
+  .offer{padding:20px 18px}
+  .offer dl{gap:10px}
+  .q{padding-top:12px}
+  .steps{grid-template-columns:1fr;gap:16px}
+  .founder-grid{grid-template-columns:1fr;gap:20px}
+  .headshot{width:150px;height:188px}
   .stats{grid-template-columns:1fr}
-  .contact{padding:24px}
-  .bio-top{grid-template-columns:1fr}
-  .headshot{width:160px;height:200px}
+  .book{padding:22px 18px}
+  .creds ul{padding:14px 16px;gap:6px 20px}
 }
-/* Accessibility (WCAG 2.1 AA): brass text on light backgrounds uses a darker brass for contrast */
-:root{--brass-ink:#86601C}
-.thesis h1 span,.statement em,.pillar:nth-child(2) .word,.svc .cred,.steps li.decide::before,.tt-steps li::before,section:not(.command) .para .num{color:var(--brass-ink)}
-a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
-.nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible,.hero a:focus-visible,.page-head a:focus-visible,.why a:focus-visible,.command a:focus-visible,.start a:focus-visible,.handling a:focus-visible,footer a:focus-visible{outline-color:var(--brass)}
-.hero .motto-line,.offer .k,.offer .go{color:#C99536}
-.portrait figcaption{background:rgba(22,24,28,.82);padding:8px 10px;right:18px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Cross Dagger Solutions L.L.C.","url":"https://crossdaggersolutions.com/","logo":"https://crossdaggersolutions.com/logo-square.png","image":"https://crossdaggersolutions.com/og-image.png","description":"Veteran-owned consulting firm providing business continuity, risk assessment, training program design and program advisory. Based in Colorado Springs, serving clients nationwide.","email":"marcuslolofie@crossdaggersolutions.com","telephone":"+1-719-357-6077","areaServed":"US","sameAs":["https://www.linkedin.com/company/crossdaggersolutions"],"address":{"@type":"PostalAddress","addressLocality":"Colorado Springs","addressRegion":"CO","addressCountry":"US"},"founder":{"@type":"Person","name":"Marcus Lolofie","jobTitle":"Founder and Principal Consultant","sameAs":["https://www.linkedin.com/in/marcuslolofie"]}}
 </script>
 </head>
 <body>
+<a class="skip" href="#main-start">Skip to main content</a>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a href="#top" aria-label="Cross Dagger Solutions home"><img src="logo-white.png" alt="Cross Dagger Solutions" width="94" height="44"></a>
     <ul>
-      <li><a href="#why">Why Cross Dagger</a></li>
+      <li><a href="#start">Ways to start</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#approach">Approach</a></li>
-      <li><a href="#about">About the Founder</a></li>
+      <li><a href="#approach">How it works</a></li>
+      <li><a href="#about">About the founder</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-outline" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a call</a>
@@ -368,39 +265,33 @@ a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
   </div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="#why">Why Cross Dagger</a>
+  <a href="#start">Ways to start</a>
   <a href="#services">Services</a>
-  <a href="#approach">Approach</a>
-  <a href="#about">About the Founder</a>
+  <a href="#approach">How it works</a>
+  <a href="#about">About the founder</a>
   <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a discovery call</a>
 </div>
 
 <header class="hero" id="top">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap monument">
-    <img class="mark" src="logo-white.png" alt="Cross Dagger Solutions" width="1200" height="561">
-    <p class="motto-line"><span></span>Prepare. Adapt. Overcome.<span></span></p>
-    <p class="lead-sb">No plan yet? We'll build your first one.</p>
-    <p class="plain">Keep your organization running when something goes wrong.<br>Continuity plans, risk assessments and training, led by a U.S. Army veteran.</p>
-    <div class="ctas">
-      <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a 30-minute discovery call</a>
-      <a class="btn btn-ghost" href="#why">Why Cross Dagger</a>
+  <div class="wrap">
+    <div>
+      <h1>Find what would stop you. <span>Fix it first.</span></h1>
+      <p class="support">Business continuity planning, risk assessments, and practical exercises that help your organization prepare, respond, and keep critical work moving.</p>
+      <p class="first">No plan yet? We'll build your first one.</p>
+      <div class="ctas">
+        <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a discovery call</a>
+        <a class="btn btn-ghost" href="#services">Explore services</a>
+        <p class="reassure">30 minutes. No cost or obligation.</p>
+      </div>
     </div>
-    <div class="offer" role="group" aria-label="What we do">
-      <a href="business-continuity-planning.html"><span class="k">01</span><h2>Business Continuity</h2><p>Know what would stop you and how long you can tolerate it, with a plan your team can actually run.</p><span class="go">Impact analysis · Continuity plans · Tabletops</span></a>
-      <a href="risk-assessment.html"><span class="k">02</span><h2>Risk Assessment</h2><p>A scored risk register and a prioritized mitigation plan with named owners.</p><span class="go">Physical · Personnel · Operational</span></a>
-      <a href="training-program-design.html"><span class="k">03</span><h2>Training &amp; Capability</h2><p>Build training your people can run to a standard, and the instructors to run it.</p><span class="go">Curriculum · Instructors · Assessment</span></a>
-      <a href="program-advisory.html"><span class="k">04</span><h2>Program &amp; Operations Advisory</h2><p>Senior planning and execution support, without a full-time hire.</p><span class="go">Fractional lead · Planning · Exercises</span></a>
-    </div>
-    <p class="price-line"><b>Fixed fees, agreed in writing.</b> On-site, remote or hybrid, anywhere in the U.S., with travel built into your quote. You'll have it within a week of our call.</p>
-    <a class="scroll-cue" href="#main-start" aria-label="Scroll to content"></a>
+    <img class="mark" src="logo-white.png" alt="" width="1200" height="561">
   </div>
   <div class="creds">
-    <ul>
+    <ul aria-label="Credentials">
       <li><b>U.S. Army veteran</b> 21+ years service</li>
-      <li><b>CBCP</b> DRI International</li>
-      <li><b>CRMP</b> DRI International</li>
-      <li><b>PMP</b> PMI</li>
+      <li><b>CBCP</b> Certified Business Continuity Professional, DRI International</li>
+      <li><b>CRMP</b> Certified Risk Management Professional, DRI International</li>
+      <li><b>PMP</b> Project Management Professional, PMI</li>
       <li><b>Veteran-owned</b> Colorado Springs based</li>
       <li><b>Nationwide</b> on-site and remote</li>
     </ul>
@@ -408,34 +299,87 @@ a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
 </header>
 
 <main id="main-start">
-<section class="thesis">
+<section class="start" id="start" aria-labelledby="start-h">
   <div class="wrap">
-    <h1><span class="kicker">Business continuity planning &amp; risk assessment</span>Find what would stop you. <span>Fix it first.</span></h1>
-    <p class="lede">We find what would stop your organization, help you decide what to fix first, and train your people to respond. You get evidence, named owners and a plan your team can actually run.</p>
-    <p class="founder"><b>Led by Marcus Lolofie:</b> U.S. Army veteran with more than 21 years of planning operations and managing risk, including 15 years in Special Forces.</p>
-  </div>
-</section>
-<section class="situation" id="situation">
-  <div class="wrap">
-    <div class="para"><span class="num">1.</span><span class="tag">Situation</span></div>
-    <h2>Most gaps surface in the middle of a disruption</h2>
-    <p class="intro">Three questions every leadership team should be able to answer before something goes wrong. If any of them causes a pause, that pause is where we start.</p>
-    <div class="questions">
-      <div class="q"><span class="k">Q1</span><h3>What stops first?</h3><p>If a key person, site, system or supplier is lost tomorrow, which services fail, and in what order?</p></div>
-      <div class="q"><span class="k">Q2</span><h3>How long can you tolerate it?</h3><p>At what point does downtime turn into serious financial, safety, legal or reputational damage?</p></div>
-      <div class="q"><span class="k">Q3</span><h3>Who decides?</h3><p>Does everyone know who has authority, what the first moves are, and how the team communicates when normal channels are down?</p></div>
+    <p class="eyebrow">Ways to start</p>
+    <h2 id="start-h">Where most clients start</h2>
+    <div class="offers">
+      <article class="offer">
+        <h3>Tabletop exercise and after-action report</h3>
+        <dl>
+          <dt>Who it helps</dt><dd>Organizations with a plan that has never been tested, or whose insurer, auditor, board or customer asked how they would respond.</dd>
+          <dt>What happens</dt><dd>A facilitated half-day scenario with your leadership team.</dd>
+          <dt>What you receive</dt><dd>A written report of what worked, what failed and who owns each fix.</dd>
+        </dl>
+        <p class="next"><a class="text-link" href="tabletop-exercise.html">How the tabletop exercise works</a></p>
+      </article>
+      <article class="offer">
+        <h3>Continuity readiness snapshot</h3>
+        <dl>
+          <dt>Who it helps</dt><dd>Organizations not sure where to start, with no written plan or one nobody has opened in years.</dd>
+          <dt>What happens</dt><dd>A short review of critical services, dependencies and tolerable downtime.</dd>
+          <dt>What you receive</dt><dd>A prioritized action list.</dd>
+        </dl>
+        <p class="next"><a class="text-link" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a discovery call about a snapshot</a></p>
+      </article>
+      <article class="offer">
+        <h3>Advisor by the day</h3>
+        <dl>
+          <dt>Who it helps</dt><dd>Training organizations and defense contractors that need an experienced training advisor, and teams that need senior planning capacity without a full-time hire.</dd>
+          <dt>What happens</dt><dd>A training or program advisor for a defined number of days.</dd>
+          <dt>What you receive</dt><dd>Clear deliverables and a day rate agreed up front.</dd>
+        </dl>
+        <p class="next"><a class="text-link" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a discovery call about an advisor</a></p>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="mission" id="mission">
-  <div class="wrap mission-grid">
-    <div>
-      <div class="para"><span class="num">2.</span><span class="tag">Mission</span></div>
-      <p class="statement">We give leaders a clear, evidence-based answer to all three questions, <em>a prioritized plan with named owners</em>, and people trained to execute it.</p>
+<section class="svc-section" id="services" aria-labelledby="why-h">
+  <div class="wrap">
+    <div id="why">
+      <p class="eyebrow">Services</p>
+      <h2 id="why-h">Most gaps surface in the middle of a disruption</h2>
+      <p class="intro">Three questions every leadership team should be able to answer before something goes wrong. If any of them causes a pause, that pause is where we start.</p>
+      <div class="questions">
+        <div class="q"><h3>What stops first?</h3><p>If a key person, site, system or supplier is lost tomorrow, which services fail, and in what order?</p></div>
+        <div class="q"><h3>How long can you tolerate it?</h3><p>At what point does downtime turn into serious financial, safety, legal or reputational damage?</p></div>
+        <div class="q"><h3>Who decides?</h3><p>Does everyone know who has authority, what the first moves are, and how the team communicates when normal channels are down?</p></div>
+      </div>
+      <p class="answer">We give leaders a clear, evidence-based answer to all three questions, <em>a prioritized plan with named owners</em>, and people trained to execute it.</p>
     </div>
-    <aside class="serve" aria-label="Who we serve">
-      <span class="tag">Who we work with</span>
+
+    <h3 class="sub-h">Four services, one discipline</h3>
+    <p class="intro">Every engagement is agreed in writing before work starts: a fixed scope and fee, or a defined advisory role by the day or month. Where you need a specialist outside our lane, we say so up front.</p>
+    <div class="services">
+      <article class="svc">
+        <p class="cred">CBCP · DRI International</p>
+        <h4>Business continuity</h4>
+        <p>Know what would stop you and how long you can tolerate it, with a plan your team can actually run.</p>
+        <a class="text-link" href="business-continuity-planning.html">Continuity planning and business impact analysis</a>
+      </article>
+      <article class="svc">
+        <p class="cred">CRMP · DRI International</p>
+        <h4>Risk assessment</h4>
+        <p>A scored risk register and a prioritized mitigation plan with named owners.</p>
+        <a class="text-link" href="risk-assessment.html">Risk assessment</a>
+      </article>
+      <article class="svc">
+        <p class="cred">ADDIE (analyze, design, develop, implement, evaluate) · Former Army Chief Instructor</p>
+        <h4>Training and capability</h4>
+        <p>Build training your people can run to a standard, and the instructors to run it.</p>
+        <a class="text-link" href="training-program-design.html">Training program design</a>
+      </article>
+      <article class="svc">
+        <p class="cred">PMP · Project Management Institute</p>
+        <h4>Program and operations advisory</h4>
+        <p>Senior planning and execution support, without a full-time hire.</p>
+        <a class="text-link" href="program-advisory.html">Program advisory</a>
+      </article>
+    </div>
+
+    <aside class="serve" aria-labelledby="serve-h">
+      <h4 id="serve-h">Who we work with</h4>
       <ul>
         <li>Colorado organizations with critical operations: utilities, manufacturers, logistics and healthcare providers</li>
         <li>School districts, municipalities and special districts</li>
@@ -448,196 +392,119 @@ a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
   </div>
 </section>
 
-<section class="why" id="why">
-  <div class="wrap why-grid">
-    <div class="why-head">
-      <p class="eyebrow">From the founder</p>
-      <h2>Why Cross Dagger?</h2>
-      <p class="saying">Two is one.<br>One is none.</p>
-      <figure class="portrait">
-        <span class="corners" aria-hidden="true"></span>
-        <img src="marcus-lolofie-office.jpg" alt="Marcus Lolofie, founder of Cross Dagger Solutions" width="800" height="1000" loading="lazy">
-        <figcaption><b>Marcus Lolofie</b>Founder &amp; Principal Consultant</figcaption>
-      </figure>
-    </div>
-    <div class="why-body">
-      <p>A dagger is a tool, but a tool without a plan is just weight. In Special Forces we say two is one, and one is none. That is not about carrying more gear. It is about planning for the moment something fails and knowing what you will do next. Cross Dagger exists to give your organization both: the right tools, and the plan that tells your people when and how to use them.</p>
-      <p>I started Cross Dagger to help organizations, and the people in them, build themselves into something greater. I believe in people. My job is to make sure you are ready when it counts.</p>
-      <p class="more"><a href="about.html">Read the full story: American Samoa, Special Forces and the mark</a></p>
-      <p class="sig">Marcus Lolofie<span>Founder, Cross Dagger Solutions</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="pillars" aria-label="Prepare, Adapt, Overcome">
-  <div class="wrap pillar-grid">
-    <div class="pillar"><h3 class="word">Prepare.</h3><p>Know your critical services, your dependencies and your decision points before a disruption forces the question. Business continuity planning and training built before you need them.</p></div>
-    <div class="pillar"><h3 class="word">Adapt.</h3><p>Plan for the most likely threat and the worst case, and keep contingencies ready. Risk assessment that shows what has changed and what to fix first.</p></div>
-    <div class="pillar"><h3 class="word">Overcome.</h3><p>Test the plan before it is tested for you. Tabletop exercises and trained people who know what to do when the moment comes.</p></div>
-  </div>
-</section>
-
-<section class="execution" id="services">
+<section class="proof" id="proof" aria-labelledby="proof-h">
   <div class="wrap">
-    <div class="para"><span class="num">3.</span><span class="tag">Execution</span></div>
-    <h2>Four services, one discipline</h2>
-    <p class="intro">Every engagement is agreed in writing before work starts: a fixed scope and fee, or a defined advisory role by the day or month. Where you need a specialist outside our lane, we say so up front.</p>
-
-    <div class="services">
-      <article class="svc">
-        <span class="cred">CBCP · DRI International</span>
-        <h3>Business Continuity</h3>
-        <p>Know what would stop you, how long you can tolerate it, and how you keep running.</p>
-        <dl>
-          <dt><a href="business-continuity-planning.html">Business impact analysis</a></dt><dd>Critical services, time-based impacts, dependencies and draft recovery objectives for your approval.</dd>
-          <dt><a href="business-continuity-planning.html">Continuity plan or playbook</a></dt><dd>Roles, activation and escalation, workarounds, communications and recovery sequence.</dd>
-          <dt><a href="tabletop-exercise.html">Tabletop exercise</a></dt><dd>A scenario built around losing people, facilities, systems or suppliers, followed by an after-action report.</dd>
-        </dl>
-        <a class="svc-link" href="business-continuity-planning.html">Continuity planning &amp; BIA</a>
-      </article>
-      <article class="svc">
-        <span class="cred">CRMP · DRI International</span>
-        <h3>Risk Assessment</h3>
-        <p>Find what is most likely to hurt you, score it, and decide what to fix first.</p>
-        <dl>
-          <dt><a href="risk-assessment.html">Threat and vulnerability assessment</a></dt><dd>Site review, interviews and data across physical, personnel and operational risk.</dd>
-          <dt><a href="risk-assessment.html">Scored risk register</a></dt><dd>Every risk scored, with dependencies and gaps shown.</dd>
-          <dt><a href="risk-assessment.html">Prioritized mitigation plan</a></dt><dd>What to fix first, with named owners and a leadership briefing that ends in decisions.</dd>
-        </dl>
-        <a class="svc-link" href="risk-assessment.html">Risk assessment</a>
-      </article>
-      <article class="svc">
-        <span class="cred">ADDIE · Former SF Chief Instructor</span>
-        <h3>Training &amp; Capability</h3>
-        <p>Build training your people can run to a standard, and the instructors to run it.</p>
-        <dl>
-          <dt><a href="training-program-design.html">Curriculum design and development</a></dt><dd>Needs and task analysis, objectives, lesson plans, materials and evaluation instruments.</dd>
-          <dt>Instructor development</dt><dd>Preparing your trainers to deliver, evaluate and improve the course on their own.</dd>
-          <dt>Assessment and selection design</dt><dd>Standards, events and evaluation criteria for selecting the right people.</dd>
-          <dt>Training advisor</dt><dd>An embedded advisor or subject matter expert for your program, by the day or the week.</dd>
-        </dl>
-        <a class="svc-link" href="training-program-design.html">Training program design</a>
-      </article>
-      <article class="svc">
-        <span class="cred">PMP · Project Management Institute</span>
-        <h3>Program &amp; Operations Advisory</h3>
-        <p>Senior planning and execution support, without a full-time hire.</p>
-        <dl>
-          <dt><a href="program-advisory.html">Fractional program or operations lead</a></dt><dd>Part-time leadership of a defined program or initiative on a monthly retainer.</dd>
-          <dt>Planning and decision support</dt><dd>Mission analysis, courses of action and briefings that end in decisions and named owners.</dd>
-          <dt>Exercise design and control</dt><dd>Planning, running and evaluating exercises, with an after-action report and tracked actions.</dd>
-        </dl>
-        <a class="svc-link" href="program-advisory.html">Program advisory</a>
-      </article>
-    </div>
-
-    <div class="start">
-      <p class="label">Where most clients start</p>
-      <div><h4>Tabletop exercise + AAR</h4><p>A facilitated half-day scenario with your leadership team, then a written report of what worked, what failed and who owns each fix. <a class="start-link" href="tabletop-exercise.html">How it works</a></p></div>
-      <div><h4>Continuity readiness snapshot</h4><p>A short review of critical services, dependencies and tolerable downtime, with a prioritized action list.</p></div>
-      <div><h4>Advisor by the day</h4><p>A training or program advisor for a defined number of days, with clear deliverables and a day rate agreed up front.</p></div>
-    </div>
-
-    <div class="approach" id="approach">
-      <h3>How an engagement runs</h3>
-      <ol class="steps">
-        <li><b>Discover &amp; scope</b><span>NDA, readiness check, fixed scope and fee.</span></li>
-        <li><b>Assess</b><span>Site review, interviews, impact or threat data.</span></li>
-        <li><b>Analyze</b><span>Scored register, dependencies and gaps.</span></li>
-        <li><b>Plan</b><span>Mitigation plan or continuity plan.</span></li>
-        <li class="decide"><b>Brief &amp; decide</b><span>A leadership briefing that ends in decisions.</span></li>
-        <li><b>Validate</b><span>Exercise, after-action report, optional retainer.</span></li>
-      </ol>
-      <p class="docs"><b>Standard documents</b>Mutual NDA · Statement of Work · Findings Report · Mitigation Plan · After-Action Report · Retainer Agreement</p>
-    </div>
-  </div>
-</section>
-
-<section class="sustain" id="data">
-  <div class="wrap">
-    <div class="para"><span class="num">4.</span><span class="tag">Sustainment</span></div>
-    <h2>How we protect you during and after the work</h2>
-    <div class="sus-grid">
-      <div class="panel">
-        <h3>What you can expect</h3>
-        <div class="commit">
-          <div><h4>Fixed scope, in writing</h4><p>Sites, interviews, deliverables and review rounds agreed before work starts. Changes are priced and approved first.</p></div>
-          <div><h4>One sponsor, clear decisions</h4><p>You name one accountable sponsor. Every briefing ends with decisions and owners.</p></div>
-          <div><h4>Honest boundaries</h4><p>Penetration testing, engineering and legal advice are outside our lane. We tell you when you need a specialist.</p></div>
-        </div>
-      </div>
-      <div class="panel handling">
-        <h3>How we handle your information</h3>
+    <p class="eyebrow">Proof of work</p>
+    <h2 id="proof-h">Recent work and verified experience</h2>
+    <div class="proof-grid">
+      <div class="card">
+        <h3>Cross Dagger work in 2026 (via subcontract)</h3>
         <ul>
-          <li>A mutual NDA is signed before any site visit or sensitive discussion.</li>
-          <li>Access is limited to the people working your engagement.</li>
-          <li>Your information does not go into AI tools unless you approve it in writing.</li>
-          <li>When the engagement ends, your material is returned or destroyed, or kept only where records laws or professional obligations require it.</li>
-          <li>Please do not email site plans or security details. We set up a secure transfer at kickoff.</li>
+          <li>Instructor and evaluator, Cadet Warfighter Instructor Course, U.S. Air Force Academy</li>
+          <li>Observer/Controller, Fall Validation Exercise (VALEX), U.S. Air Force Academy: exercise of approximately 4,000 cadets</li>
         </ul>
       </div>
+      <div class="card">
+        <h3>Founder's experience</h3>
+        <ul>
+          <li><b>1,440</b> students a year in a Special Forces qualification program run as Chief Instructor</li>
+          <li><b>1,600+</b> personnel covered by force-protection procedures he authored and red-cell tested</li>
+          <li><b>236</b> soldiers trained through a six-week program he designed from scratch</li>
+          <li><b>$4M+</b> in equipment accounted for with zero loss; two U.S. Special Operations Command (SOCOM) audits, zero discrepancies</li>
+        </ul>
+        <p class="note">Figures above: founder's U.S. Army record, not Cross Dagger engagements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="approach" aria-labelledby="approach-h">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="approach-h">How an engagement runs</h2>
+    <ol class="steps">
+      <li><b>Discover and scope</b><span>Non-disclosure agreement (NDA), readiness check, fixed scope and fee.</span></li>
+      <li><b>Assess</b><span>Site review, interviews, impact or threat data.</span></li>
+      <li><b>Analyze</b><span>Scored register, dependencies and gaps.</span></li>
+      <li><b>Plan</b><span>Mitigation plan or continuity plan.</span></li>
+      <li><b>Brief and decide</b><span>A leadership briefing that ends in decisions.</span></li>
+      <li><b>Validate</b><span>Exercise, after-action report, optional retainer.</span></li>
+    </ol>
+    <p class="docs"><b>Standard documents:</b> Mutual NDA · Statement of Work · Findings Report · Mitigation Plan · After-Action Report · Retainer Agreement</p>
+    <p class="terms-line"><b>Fixed fees, agreed in writing.</b> On-site, remote or hybrid, anywhere in the U.S., with travel built into your quote. You'll have it within a week of our call.</p>
+
+    <h3 class="sub-h">What you can expect</h3>
+    <div class="expect">
+      <div><h4>Fixed scope, in writing</h4><p>Sites, interviews, deliverables and review rounds agreed before work starts. Changes are priced and approved first.</p></div>
+      <div><h4>One sponsor, clear decisions</h4><p>You name one accountable sponsor. Every briefing ends with decisions and owners.</p></div>
+      <div><h4>Honest boundaries</h4><p>Penetration testing, engineering and legal advice are outside our lane. We tell you when you need a specialist.</p></div>
+    </div>
+    <div class="handling dark">
+      <h3>How we handle your information</h3>
+      <ul>
+        <li>A mutual NDA is signed before any site visit or sensitive discussion.</li>
+        <li>Access is limited to the people working your engagement.</li>
+        <li>Your information does not go into AI tools unless you approve it in writing.</li>
+        <li>When the engagement ends, your material is returned or destroyed, or kept only where records laws or professional obligations require it.</li>
+        <li>Please do not email site plans or security details. We set up a secure transfer at kickoff.</li>
+      </ul>
     </div>
     <div class="retainer">
       <p><strong>Standing advisory retainer.</strong> Risk posture drifts once the first engagement ends. A retainer covers periodic reassessment, on-call advisory support, refresher training and risk register updates.</p>
-      <a class="btn btn-brass" href="#contact">Ask about a retainer</a>
+      <a class="btn btn-dark" href="#contact">Ask about a retainer</a>
     </div>
   </div>
 </section>
 
-<section class="command" id="about">
+<section class="founder dark" id="about" aria-labelledby="about-h">
   <div class="wrap">
-    <div class="para"><span class="num">5.</span><span class="tag">Command &amp; Signal</span></div>
-    <h2>Founder-led. The person who scopes it delivers it.</h2>
-    <div class="cmd-grid">
+    <p class="eyebrow">About the founder</p>
+    <h2 id="about-h">Founder-led. The person who scopes it delivers it.</h2>
+    <div class="founder-grid">
+      <img class="headshot" src="marcus-lolofie-office.jpg" alt="Marcus Lolofie, founder of Cross Dagger Solutions" width="800" height="1000" loading="lazy">
       <div class="bio">
-        <div class="bio-top">
-          <img class="headshot" src="marcus-lolofie-office.jpg" alt="Marcus Lolofie, founder of Cross Dagger Solutions" width="800" height="1000">
-          <div>
         <p class="name">Marcus Lolofie, Founder &amp; Principal Consultant</p>
-        <p class="canon">Senior Special Operations and strategic planning leader with 15 years of Army Special Forces experience and more than 21 years of active-duty military service.</p>
-          </div>
-        </div>
+        <p>U.S. Army veteran with more than 21 years of planning operations and managing risk, including 15 years in Special Forces.</p>
+        <p>A dagger is a tool, but a tool without a plan is just weight. Cross Dagger exists to give your organization both: the right tools, and the plan that tells your people when and how to use them.</p>
+        <p class="more"><a href="about.html">Read the full story: American Samoa, Special Forces and the mark</a></p>
         <div class="cred-badges" role="group" aria-label="Credential badges">
           <a href="https://www.credly.com/badges/c9d456a1-05a2-40b8-adef-6c14646c6b53/public_url" title="Verify CBCP credential on Credly"><img src="badge-cbcp.png" alt="DRI International CBCP Certified badge, verify on Credly" width="76" height="76"></a>
           <a href="https://www.credly.com/badges/e5dcd34f-3b20-4c2d-a738-5b9fd2878385/public_url" title="Verify CRMP credential on Credly"><img src="badge-crmp.png" alt="DRI International CRMP Certified badge, verify on Credly" width="76" height="76"></a>
           <a href="https://www.credly.com/badges/1fcd0dd6-4ca5-45ec-8e91-77669d8b90e6/public_url" title="Verify PMP credential on Credly"><img src="badge-pmp.png" alt="PMI Project Management Professional badge, verify on Credly" width="76" height="76"></a>
         </div>
-        <div class="badges">
-          <span class="badge"><b>CBCP</b>Certified Business Continuity Professional</span>
-          <span class="badge"><b>CRMP</b>Certified Risk Management Professional</span>
-          <span class="badge"><b>PMP</b>Project Management Professional</span>
-          <span class="badge"><b>B.S.</b>Organizational Leadership</span>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>1,440</b><span>students a year in a Special Forces qualification program run as Chief Instructor</span></div>
-          <div class="stat"><b>1,600+</b><span>personnel covered by force-protection procedures he authored and red-cell tested</span></div>
-          <div class="stat"><b>236</b><span>soldiers trained through a six-week program he designed from scratch</span></div>
-          <div class="stat"><b>$4M+</b><span>in equipment accounted for with zero loss; two SOCOM audits, zero discrepancies</span></div>
-        </div>
-        <p class="note">Figures above: founder's U.S. Army record.</p>
-        <div class="recent">
-          <h3>Cross Dagger work in 2026 (via subcontract)</h3>
-          <ul>
-            <li>Instructor and evaluator, Cadet Warfighter Instructor Course, U.S. Air Force Academy</li>
-            <li>Observer/Controller, Fall Validation Exercise (VALEX), U.S. Air Force Academy: exercise of approximately 4,000 cadets</li>
-          </ul>
-        </div>
+        <ul class="cred-list" aria-label="Credentials and education">
+          <li><b>CBCP</b>Certified Business Continuity Professional</li>
+          <li><b>CRMP</b>Certified Risk Management Professional</li>
+          <li><b>PMP</b>Project Management Professional</li>
+          <li><b>B.S.</b>Organizational Leadership</li>
+        </ul>
       </div>
+    </div>
+  </div>
+</section>
 
-      <aside class="contact" id="contact" aria-label="Contact">
-        <h3>Start with a 30-minute discovery call</h3>
-        <p>Tell us your priorities, constraints and who makes the decisions. You will get a written proposal with a fixed scope, fee and dates.</p>
-        <dl>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <p class="eyebrow">Get started</p>
+    <h2 id="contact-h">Start with a 30-minute discovery call</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="lead">Tell us your priorities, constraints and who makes the decisions. You will get a written proposal with a fixed scope, fee and dates.</p>
+        <dl class="contact-list">
           <dt>Email</dt><dd><a href="mailto:marcuslolofie@crossdaggersolutions.com?subject=Discovery%20call%20request">marcuslolofie@<wbr>crossdaggersolutions.com</a></dd>
           <dt>Phone</dt><dd><a href="tel:+17193576077">719-357-6077</a></dd>
           <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/marcuslolofie">linkedin.com/in/marcuslolofie</a></dd>
           <dt>Location</dt><dd>Based in Colorado Springs, serving clients nationwide</dd>
         </dl>
-        <p class="secure">Please keep site plans and security details out of your first email. We will set up a secure transfer.</p>
-        <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a 30-minute call</a>
-        <p class="alt-contact">Prefer email? <a href="mailto:marcuslolofie@crossdaggersolutions.com?subject=Discovery%20call%20request">Send a note</a> and we will find a time.</p>
         <p class="partners"><strong>Insurance brokers, CPAs, IT providers and attorneys:</strong> when a client is flagged for a continuity or risk gap, introduce us. We handle that piece and send work in your lane back to you.</p>
-      </aside>
+      </div>
+      <div class="book dark">
+        <h3>Book a discovery call</h3>
+        <p>Pick a time that works for you. Prefer email? <a href="mailto:marcuslolofie@crossdaggersolutions.com?subject=Discovery%20call%20request">Send a note</a> and we will find a time.</p>
+        <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a discovery call</a>
+        <p class="reassure">30 minutes. No cost or obligation.</p>
+        <p class="secure">Please keep site plans and security details out of your first email. We will set up a secure transfer.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -654,37 +521,15 @@ a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
 
 <script>
 (function(){
-  var d=document,root=d.documentElement;root.classList.remove('no-js');
-  var nav=d.querySelector('.nav'),btn=d.querySelector('.menu-btn'),menu=d.getElementById('mobile-menu');
-  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>24)}
-  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var d=document,btn=d.querySelector('.menu-btn'),menu=d.getElementById('mobile-menu');
   function setMenu(open){btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');menu.classList.toggle('open',open)}
   btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
   menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
-  var hero=d.querySelector('.hero'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(hero&&!rm&&window.matchMedia('(pointer: fine)').matches){
-    hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-b.left)+'px');hero.style.setProperty('--my',(e.clientY-b.top)+'px');hero.classList.add('lit')});
-    hero.addEventListener('pointerleave',function(){hero.classList.remove('lit')});
-  }
   if(!('IntersectionObserver' in window))return;
-  if(!rm){var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
-    var el=e.target,m=el.textContent.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;var end=parseInt(m[2].replace(/,/g,''),10),t0=null,final=el.textContent;
-    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=m[1]+v.toLocaleString('en-US')+m[3];if(p<1)requestAnimationFrame(step);else el.textContent=final}
-    requestAnimationFrame(step)})},{threshold:.6});
-    d.querySelectorAll('.stat b').forEach(function(b){cio.observe(b)});}
-  var sel='.thesis h1,.thesis .lede,.para,section h2,.intro,.q,.statement,.serve,.why-body>*,.pillar,.svc,.start,.steps li,.docs,.panel,.retainer,.bio-top,.cred-badges,.stat,.recent,.contact';
-  var els=d.querySelectorAll(sel);
-  els.forEach(function(el){
-    el.classList.add('reveal');
-    var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
-    if(el.matches('.q,.svc,.pillar,.steps li,.stat'))el.style.transitionDelay=Math.min(sib,5)*80+'ms';
-  });
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  els.forEach(function(el){io.observe(el)});
   var links=d.querySelectorAll('.nav ul a');
   var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false')})}})},{rootMargin:'-45% 0px -50% 0px'});
-  ['why','services','approach','about'].forEach(function(id){var t=d.getElementById(id);if(t)spy.observe(t)});
+  ['start','services','approach','about'].forEach(function(id){var t=d.getElementById(id);if(t)spy.observe(t)});
 })();
 </script>
 </body>

@@ -321,6 +321,21 @@ footer .motto{font-family:var(--f-stencil);color:var(--brass);font-size:17px;let
 .thesis h1 span,.statement em,.pillar:nth-child(2) .word,.svc .cred,.steps li.decide::before,.tt-steps li::before,section:not(.command) .para .num{color:var(--brass-ink)}
 a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
 .nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible,.hero a:focus-visible,.page-head a:focus-visible,.why a:focus-visible,.command a:focus-visible,.start a:focus-visible,.handling a:focus-visible,footer a:focus-visible{outline-color:var(--brass)}
+/* Type and motion refresh (December 2026): two families, fewer capitals, content always visible */
+:root{--f-mono:var(--f-body);--f-stencil:var(--f-head)}
+body{font-size:18px;line-height:1.65}
+.reveal,.no-js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+h1,h2,h3,.page-head h1,.tt h2,.legal h2{text-transform:none!important;letter-spacing:.005em!important}
+.eyebrow{font-family:var(--f-body)!important;font-weight:600;font-size:14px;letter-spacing:.04em!important;text-transform:none!important}
+.nav ul a,.mobile-menu a{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:16px!important}
+.mobile-menu a{font-size:18px!important}
+.btn{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:17px!important;min-height:48px}
+.nav .btn{min-height:42px;font-size:16px!important}
+.tt-steps b,.tt-card h3,.steps b,.commit h4,.start h4,.opt b,.recent h3,.recent h4,.more a,.sig,.bio .name,.mark-note b,.badge b,.stat b,.saying,.word{text-transform:none!important;letter-spacing:.01em!important}
+.tt-steps li::before{font-family:var(--f-head);font-weight:700}
+.creds li,.para .tag,.note,.portrait figcaption,.sig span,.contact dt{text-transform:none!important;letter-spacing:.02em!important}
+footer .motto{font-family:"Saira Stencil One","Arial Black",Impact,sans-serif}
+@media (max-width:560px){body{font-size:17px}section,.tt{padding:52px 0}.page-head{padding:48px 0 32px}.wrap{padding:0 16px}}
 </style>
 <style>
 .page-head{background:var(--ink);color:var(--on-dark);padding:72px 0 40px;border-bottom:1px solid #2F333A}
@@ -346,10 +361,10 @@ a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
   <div class="wrap">
     <a href="/index.html" aria-label="Cross Dagger Solutions home"><img src="/logo-white.png" alt="Cross Dagger Solutions" width="94" height="44"></a>
     <ul>
-      <li><a href="/index.html#why">Why Cross Dagger</a></li>
+      <li><a href="/index.html#start">Ways to start</a></li>
       <li><a href="/index.html#services">Services</a></li>
-      <li><a href="/index.html#approach">Approach</a></li>
-      <li><a href="/index.html#about">About the Founder</a></li>
+      <li><a href="/index.html#approach">How it works</a></li>
+      <li><a href="/index.html#about">About the founder</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-outline" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a call</a>
@@ -358,10 +373,10 @@ a:focus-visible,button:focus-visible{outline-color:var(--brass-ink)}
   </div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/index.html#why">Why Cross Dagger</a>
+  <a href="/index.html#start">Ways to start</a>
   <a href="/index.html#services">Services</a>
-  <a href="/index.html#approach">Approach</a>
-  <a href="/index.html#about">About the Founder</a>
+  <a href="/index.html#approach">How it works</a>
+  <a href="/index.html#about">About the founder</a>
   <a class="btn btn-brass" href="https://calendar.app.google/bL9apRJ2ZCdymTN79" target="_blank" rel="noopener">Book a discovery call</a>
 </div>
 
