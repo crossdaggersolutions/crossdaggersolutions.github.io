@@ -255,3 +255,37 @@ Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layou
 | 10 | AGENTS.md content rules | Pass | New script: 12 files, 12 rules, 0 failures. Tested against a deliberately broken copy: every rule fired. |
 | 13 | Links | Pass | No broken internal links; booking and Credly links open; structured data valid. |
 | - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on all 10 pages, desktop and phone. |
+
+---
+
+## 2026-12-02: homepage clarity redesign (preview, not merged)
+
+**What changed (branch `redesign/homepage-clarity`, built on `fix/course-name-valex`):** homepage rebuilt in the existing palette, contour motif and logo: outcome-led opening (H1 "Find what would stop you. Fix it first."), smaller logo, booking action with "30 minutes. No cost or obligation.", credentials strip with acronyms spelled out, the three existing starting offers near the top in one format (who it helps, what happens, what you receive, next step) using only wording already on the site, Situation/Mission/Prepare-Adapt-Overcome combined into one section with the services overview, proof of work (2026 company work kept separate from the founder's Army record), engagement process, short founder introduction, final booking section. Military section labels replaced with plain labels. No entrance animations; content never hidden. Type: IBM Plex Sans body, Barlow Condensed headings in sentence case; Saira Stencil One only for the footer motto; IBM Plex Mono no longer used. Other 9 pages: same type refresh and new navigation labels; their content unchanged. No new fonts, scripts or outside services; fonts still self-hosted. Illustrative sample not added: waiting for the owner's Sample Deliverable Pack.
+
+**Triage:** data level 0; public copy and layout. Signer: Marcus Lolofie. **Reviewed:** checks by Claude (AI); owner sign-off pending; owner decides on merge after December 7.
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 2, 3 | Storage, third parties | Pass | All 10 pages: 0 off-site requests, 0 cookies, 0 storage, 0 console errors. |
+| 5 | CSP | Pass | Policy unchanged; 0 violations. |
+| 10 | AGENTS.md content rules | Pass | `content-rules.mjs`: 12 files, 12 rules, 0 failures. Only phone 719-357-6077. |
+| 13 | Links and pages | Pass | Every internal link and `index.html#` anchor resolves; booking, email, phone and Credly links present; structured data valid. |
+| - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on all 10 pages, desktop and phone; one h1 and no skipped levels per page; every Tab stop has a visible focus outline; skip link added on the homepage; no horizontal overflow at 375 px; hero and dark-section text measured against real pixels. |
+
+**Google Calendar booking page:** the owner updated its description to show 719-357-6077 (reported by the owner 2026-12-02; done outside the repository, not checked by the agent). No site change needed.
+
+**2026-12-02 addendum (same branch):** continuity readiness snapshot card: owner-supplied line "Fixed fee, set by the size of your organization. A 30-minute call gets you a written quote." and a "Book a call" button to the existing Google Calendar booking link. `content-rules.mjs` now also fails on dollar figures (the founder's "$4M+ in equipment" Army record is the one allowed figure), "starting at"/"starting from", and hourly rates (15 rules). Checks: content rules pass; homepage axe 0, desktop and phone; 0 off-site requests, cookies, storage.
+
+---
+
+## 2026-12-02: founder wording (homepage line, Army stat)
+
+**What changed (branch `fix/founder-wording`):** homepage line under the headline: "Led by Marcus Lolofie: U.S. Army veteran with more than 21 years ..." to "Built on more than 21 years of planning operations and managing risk in the U.S. Army, including 15 years in Special Forces." (same style, no lead-in). Founder stat on the homepage and program advisory page: "$4M+ in equipment accounted for with zero loss" and the SOCOM line replaced by two separate items: "$4M+ in weapons systems and equipment under direct accountability on a 2021 Afghanistan deployment" and "Two SOCOM audits, zero discrepancies". `content-rules.mjs`: adds no dollar figures (one exception: the new $4M+ Army stat), no "starting at", no hourly rates, no "zero loss" (16 rules). Same wording applied in pull request #8.
+
+**Reviewed:** checks by Claude (AI); owner sign-off pending.
+
+| # | Check | Result | How checked |
+|---|---|---|---|
+| 2, 3 | Storage, third parties | Pass | Homepage and program advisory: 0 off-site requests, 0 cookies, 0 storage. |
+| 10 | Content rules | Pass | 12 files, 16 rules, 0 failures; old wording confirmed to fail on a test copy. |
+| - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0, desktop and phone. |
