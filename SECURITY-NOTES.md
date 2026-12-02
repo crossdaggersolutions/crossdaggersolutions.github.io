@@ -272,4 +272,4 @@ Replaced `survivor-readiness-preview/index.html` with build SR-7066232B94. Layou
 | 13 | Links and pages | Pass | Every internal link and `index.html#` anchor resolves; booking, email, phone and Credly links present; structured data valid. |
 | - | Accessibility | Pass | axe-core WCAG 2.1 A/AA: 0 on all 10 pages, desktop and phone; one h1 and no skipped levels per page; every Tab stop has a visible focus outline; skip link added on the homepage; no horizontal overflow at 375 px; hero and dark-section text measured against real pixels. |
 
-**Owner action outside our access:** add 719-357-6077 to the Google Calendar booking page description (not done; calendar settings are not available to the agent).
+**Google Calendar booking page:** the owner updated its description to show 719-357-6077 (reported by the owner 2026-12-02; done outside the repository, not checked by the agent). No site change needed.
