@@ -120,6 +120,7 @@ try {
     await ev("document.querySelector('[data-view=\"guide\"]').click()");
     await sleep(300);
     views.guide = await text();
+    check("f","Burial allowance wording in the guide ($1,032 from October 1, 2026)",has(views.guide,"up to $1,032 plus a plot allowance (deaths on or after October 1, 2026)") && !has(views.calc + views.guide,"1,002"));
     // On screen the page shows "Rates as of {date}."; the full rates line with "Check for updates" and
     // "Reopen your saved file" is print-only by design (v6.0.1), so the screen check takes the date part.
     const onScreen = { ...lines, "rates line": /Rates as of [A-Z][a-z]+ \d{1,2}, \d{4}\./ };
